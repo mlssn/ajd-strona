@@ -226,3 +226,47 @@ html[data-v="b"] .price-card{background:var(--alt);border-top-width:6px;padding:
 html[data-v="c"] .price-card,html[data-v="c"] .menu-grp h3{border-color:var(--ink);border-top-width:1px}
 html[data-v="c"] .menu-grp h3{border-bottom-width:1px}
 html[data-v="c"] .price-card td b,html[data-v="c"] .walks b,html[data-v="c"] .menu-grp li b{font-weight:700;letter-spacing:-.02em}
+
+/* ===== zdjęcia: zawodnicy, galerie z podpisami, plakaty ===== */
+.roster{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:26px 22px;border-top:0}
+.rider{grid-template-columns:1fr auto;border-bottom:0;padding:0;align-content:start}
+.rider .rp{grid-column:1/-1;aspect-ratio:4/5;margin-bottom:8px;overflow:hidden;background:var(--alt)}
+.rider .rp .img{transition:transform .4s}
+.rider:hover .rp .img{transform:scale(1.03)}
+.rider .pips{min-height:0}
+@media (max-width:520px){.roster{grid-template-columns:1fr 1fr;gap:18px 12px}.rider b{font-size:1.05rem}}
+.figs{columns:4 220px;column-gap:14px}
+.figs figure{break-inside:avoid;margin:0 0 14px}
+.figs .img{height:auto;display:block}
+.figs figcaption{font-size:.88rem;color:var(--muted);padding:6px 0 0;line-height:1.35}
+.posters{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px 18px;border-top:0}
+.posters li{border-bottom:0;padding:0}
+.poster{aspect-ratio:4/5;margin-bottom:8px;overflow:hidden;background:var(--alt)}
+.coach .pic .img{aspect-ratio:4/5}
+.next-ev{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:center;border:1px solid var(--line);padding:24px}
+.next-ev h2{font-size:clamp(2rem,4vw,2.8rem);margin:8px 0}
+.next-ev .label{color:var(--acc)}
+.next-ev p{font:800 1.4rem/1 var(--f-sport)}
+.next-ev .pic .img{height:auto}
+@media (max-width:760px){.next-ev{grid-template-columns:1fr;padding:16px}}
+html[data-v="b"] .next-ev{background:var(--bordo);color:#fff;border:0}html[data-v="b"] .next-ev .label{color:#f2d2d3}
+
+/* ===== AJD w liczbach ===== */
+.stat-head{margin:6px 0 22px}.stat-head .label{color:var(--acc)}.stat-head h2{font-size:clamp(2rem,4.4vw,3rem);margin-top:8px}
+.zero-bar{display:block;height:8px;background:rgba(127,127,127,.25);margin-top:6px}
+.zero-bar i{display:block;height:100%;background:#4f9a4a}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.stat-grid.two{grid-template-columns:1fr 1fr}
+.podium-box{border-top:2px solid var(--bordo);padding-top:14px}
+.podium-box h3{font-size:1.6rem}
+.podium{list-style:none;margin:12px 0 0;padding:0}
+.podium li{display:grid;grid-template-columns:42px 1fr auto;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.podium .pl{font:800 1.2rem/1 var(--f-sport);color:var(--acc)}
+.podium b{font:600 1.2rem/1.2 var(--f-head)}
+.podium small{color:var(--muted);white-space:nowrap}
+.kadra-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:12px 0 0}
+.kadra-dl dt{font:800 1rem/1.5 var(--f-sport);color:var(--acc)}.kadra-dl dd{margin:0}
+@media (max-width:860px){.stat-grid,.stat-grid.two{grid-template-columns:1fr}}
+html[data-v="b"] .podium b{text-transform:uppercase;font-weight:700}
+html[data-v="c"] .podium-box{border-top:1px solid var(--ink)}
+html[data-v="c"] .podium b{font-weight:700;letter-spacing:-.01em}

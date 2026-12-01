@@ -27,21 +27,27 @@ function setV(v){document.documentElement.dataset.v=v;try{localStorage.setItem('
 document.querySelectorAll('.vsw button').forEach(b=>b.onclick=()=>setV(b.dataset.v));setV(document.documentElement.dataset.v);''',1)
 s=s.replace('__LOGO__',logo)
 assert 'courseSVG' not in s, 'courseSVG left'
-# zdjęcia: lokalne pliki zamiast Google Sites
+# zdjęcia: pliki ze starej strony (zrodla/zdjecia) → zmniejszone kopie w public/img
+from PIL import Image
+ALIAS={'klub':'akademia-jeździecka-dawidy','kadra':'akademia-jeździecka-dawidy__kadra-trenerska-i-zawodnicza-202526',
+ 'sukcesy':'akademia-jeździecka-dawidy__największe-sukcesy','hof':'akademia-jeździecka-dawidy__hall-of-fame',
+ 'kalendarz':'akademia-jeździecka-dawidy__kalendarz-ajd','media':'akademia-jeździecka-dawidy__ajd-w-mediach',
+ 'liczby':'akademia-jeździecka-dawidy__ajd-w-liczbach','kucania':'akademia-kucania','zawody':'zawodyklubowe',
+ 'burger':'parkour-burger','pralnia':'prrr-alnia'}
 G='https://lh7-us.googleusercontent.com/sitesv-images-rt/'
-ids=[]
-for m in re.finditer(r"'(APXyLQ[A-Za-z0-9_\-]+)=w1280'",s):
-    if m.group(1) not in ids: ids.append(m.group(1))
-lines=[]
-for i in ids:
-    n=hashlib.sha1(i.encode()).hexdigest()[:10]+'.jpg'
-    s=s.replace("'"+i+"=w1280'","'"+n+"'")
-    lines.append(n+' '+G+i+'=w1600')
 s=s.replace("const P='"+G+"';","const P='/img/';")
+refs=sorted(set(re.findall(r"['\"]((?:"+'|'.join(ALIAS)+r")/(?:tlo)?\d\d\.(?:jpg|png))['\"]",s)))
+done=0
+for r in refs:
+    al,fn=r.split('/'); src=d+'zrodla/zdjecia/'+ALIAS[al]+'/'+fn
+    out=r.rsplit('.',1)[0]+'.jpg'; dst=d+'public/img/'+out
+    s=s.replace("'"+r+"'","'"+out+"'").replace('"'+r+'"','"'+out+'"')
+    if os.path.exists(dst) and os.path.getmtime(dst)>=os.path.getmtime(src): continue
+    os.makedirs(os.path.dirname(dst),exist_ok=True)
+    im=Image.open(src)
+    if im.mode in ('RGBA','LA','P'):
+        im=im.convert('RGBA'); bg=Image.new('RGB',im.size,'white'); bg.paste(im,mask=im.split()[-1]); im=bg
+    im=im.convert('RGB'); im.thumbnail((1600,1600)); im.save(dst,'JPEG',quality=80,optimize=True,progressive=True); done+=1
+print(len(refs),'zdjęć w użyciu,',done,'przetworzonych')
 s=s.replace('Wersja robocza nowej strony. Treści i zdjęcia pochodzą z obecnej ajd.org.pl. W tym podglądzie zdjęcia mogą się nie wczytać i wtedy widać ramki.','Wersja testowa nowej strony AJD. Przełącznik wersji A, B, C w menu jest tymczasowy.')
-old=set(l.strip() for l in open(d+'scripts/zdjecia.txt')) if os.path.exists(d+'scripts/zdjecia.txt') else set()
-extra=[l for l in old if l and l not in lines]
-open(d+'scripts/zdjecia.txt','w').write('\n'.join(sorted(set(lines+extra)))+'\n')
 open(d+'public/index.html','w').write('<!doctype html>\n<html lang="pl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+s.replace('<svg width="0"','</head>\n<body>\n<svg width="0"',1)+'\n</body>\n</html>\n')
-print(len(s),len(lines),'zdjęć')
-print(len(s))
