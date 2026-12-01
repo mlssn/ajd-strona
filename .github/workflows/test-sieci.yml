@@ -1,0 +1,14 @@
+name: test-sieci
+on:
+  push:
+    paths: ['.github/workflows/test-sieci.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in "https://www.ajd.org.pl/" "https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdeJCr4ahQr4QGWWUXNQqLfXrkyz6sE0H3dGu141U9DZcSgiMBL1Q3qO-lziSGISzdMV3bUF-gq7KstD079lhSmcc9kVWsPtlNkdOX3w2E-7E1OtmzocUcj-raDlziGznbAgjMLz-Sm6QhybRCLF6sTge2BGt8cQm_-narurQV1lc4IOm7gwxrQ8_WRpEn5cBXietRJXsB7wfDXBYg7dYFholo39ltAELYDRjYq2Do=w1280"; do
+            curl -sS -o /tmp/x -m 30 -A "Mozilla/5.0" -w "%{http_code} %{size_download} %{content_type} %{time_total}\n" "$u" || echo "curl fail $?"
+          done
+          curl -sS -m 30 -A "Mozilla/5.0" https://www.ajd.org.pl/ | grep -o 'src="https://lh[^"]*' | head -3
