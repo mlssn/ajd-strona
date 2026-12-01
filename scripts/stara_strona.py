@@ -30,7 +30,7 @@ rows = []
 def fetch_img(job):
     slug, n, url, big = job
     d = f'zrodla/zdjecia/{slug}'
-    old = glob.glob(f'{d}/{n:02d}.*')
+    old = glob.glob(f'{d}/{n}.*')
     if old: return old[0], None
     os.makedirs(d, exist_ok=True)
     try: data, ct = get(big)
@@ -38,7 +38,7 @@ def fetch_img(job):
         try: data, ct = get(url)
         except Exception as e: return None, e
     ext = {'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif'}.get(ct.split(';')[0], 'jpg')
-    f = f'{d}/{n:02d}.{ext}'; open(f, 'wb').write(data); return f, None
+    f = f'{d}/{n}.{ext}'; open(f, 'wb').write(data); return f, None
 for p, t in pages:
     slug = p.strip('/').replace('/', '__') or 'start'
     # świeży HTML tuż przed pobraniem zdjęć: adresy zdjęć Google Sites szybko wygasają
@@ -48,8 +48,11 @@ for p, t in pages:
     jobs = []; meta = {}
     plain = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S)
     n = 0
-    for m in re.finditer(r'<img[^>]+src="(https://[^"]*googleusercontent[^"]*)"', plain):
-        url = html.unescape(m.group(1)); n += 1
+    found = [(m, '%02d') for m in re.finditer(r'<img[^>]+src="(https://[^"]*googleusercontent[^"]*)"', plain)]
+    found += [(m, 'tlo%02d') for m in re.finditer(r'background-image: ?url\((https://[^)"]*googleusercontent[^)"]*)\)', plain)]
+    nb = {'%02d': 0, 'tlo%02d': 0}
+    for m, fmt in found:
+        url = html.unescape(m.group(1)); nb[fmt] += 1; n = fmt % nb[fmt]
         before = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', plain[max(0, m.start()-600):m.start()]))).strip()[-120:]
         after = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', plain[m.end():m.end()+600]))).strip()[:120]
         big = re.sub(r'=w\d+(-h\d+)?[^?&]*', '=w1600', url) if '=w' in url else url
@@ -58,7 +61,7 @@ for p, t in pages:
         for (sl, n, url, big), (f, e) in zip(jobs, ex.map(fetch_img, jobs)):
             if f is None: print('BŁĄD zdjęcia', sl, n, e, flush=True); continue
             u, before, after = meta[n]
-            rows.append('\t'.join([sl, str(n), f, u, before.replace('\t', ' '), after.replace('\t', ' ')]))
+            rows.append('\t'.join([sl, n, f, u, before.replace('\t', ' '), after.replace('\t', ' ')]))
             print('OK', f, flush=True)
 open('zrodla/zdjecia.tsv', 'w').write('strona\tnr\tplik\turl\tprzed\tpo\n' + '\n'.join(rows) + '\n')
 print('stron', len(pages), 'zdjęć', len(rows))
