@@ -33,10 +33,14 @@ for f in sorted(glob.glob('zrodla/strony/*.html')):
         ex=im.convert('RGB').resize((16,16)).getextrema()
         if all(b-a<12 for a,b in ex): continue  # jednolite tło
         cap=[]
-        for k2,v2 in p.ev[i+1:i+4]:
+        for k2,v2 in p.ev[i+1:i+12]:
             if k2!='txt': break
             cap.append(v2)
-        items.append([fp,' '.join(cap)[:160],im.size[0],im.size[1]])
+        c=''
+        for part in cap:
+            c+= part if (c and (c[-1].isdigit() and part[:1].isdigit() or part[:1] in ',.)/')) else (' '+part if c else part)
+        if len(c)>140: c=c[:140].rsplit(' ',1)[0]+'…'
+        items.append([fp,c,im.size[0],im.size[1]])
     out[slug]=items
 json.dump(out,open('zrodla/manifest.json','w'),ensure_ascii=False,indent=1)
 for k,v in out.items(): print(len(v),k)

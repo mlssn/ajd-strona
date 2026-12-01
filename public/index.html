@@ -547,10 +547,11 @@ html[data-v="c"] .price-card td b,html[data-v="c"] .walks b,html[data-v="c"] .me
 .rider:hover .rp .img{transform:scale(1.03)}
 .rider .pips{min-height:0}
 @media (max-width:520px){.roster{grid-template-columns:1fr 1fr;gap:18px 12px}.rider b{font-size:1.05rem}}
-.figs{columns:4 220px;column-gap:14px}
-.figs figure{break-inside:avoid;margin:0 0 14px}
-.figs .img{height:auto;display:block}
-.figs figcaption{font-size:.88rem;color:var(--muted);padding:6px 0 0;line-height:1.35}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 16px;align-items:start}
+.figs figure{margin:0;min-width:0}
+.figs .img,.figs .ph{aspect-ratio:1/1;height:auto;display:block}
+.figs figcaption{font-size:.88rem;color:var(--muted);padding:8px 0 0;line-height:1.35}
+@media (max-width:520px){.figs{grid-template-columns:1fr 1fr;gap:18px 10px}}
 .posters{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px 18px;border-top:0}
 .posters li{border-bottom:0;padding:0}
 .poster{aspect-ratio:4/5;margin-bottom:8px;overflow:hidden;background:var(--alt)}
@@ -582,6 +583,9 @@ html[data-v="b"] .next-ev{background:var(--bordo);color:#fff;border:0}html[data-
 html[data-v="b"] .podium b{text-transform:uppercase;font-weight:700}
 html[data-v="c"] .podium-box{border-top:1px solid var(--ink)}
 html[data-v="c"] .podium b{font-weight:700;letter-spacing:-.01em}
+/* kadrowanie zdjęć: ludzie mają głowy w górnej części kadru */
+.img{object-position:50% 28%}
+.award-pic{aspect-ratio:4/3;overflow:hidden;background:var(--alt)}
 
 </style>
 
@@ -625,8 +629,8 @@ const IMG={
  kalendarz:['kalendarz/03.jpg','kalendarz/04.jpg','kalendarz/05.jpg','kalendarz/06.jpg'],
  hof:{'best-2425':'hof/03.jpg','vigor-2425':'hof/07.jpg','prec-2425':'hof/11.jpg','horse-2425':'hof/20.jpg'},
  media:'media/09.jpg',
- sukcesyGal:[["sukcesy/03.jpg", "PP, 🥈"], ["sukcesy/04.jpg", "HPP, 🥇 Zuza Kaleta"], ["sukcesy/05.jpg", "HMPM, 🥇 Zosia Ciszek"], ["sukcesy/06.jpg", "HPP, 🥉 Lena Jarecka"], ["sukcesy/08.jpg", "MWiM, 🥈 Lena Rasztawicka"], ["sukcesy/09.jpg", "HPWiM, 🥇 Ola Czarnecka"], ["sukcesy/10.jpg", "MWiM, 🥇 Julka Zujkiewicz"], ["sukcesy/11.jpg", "HPWiM, 🥈 Ania Miłoszewska"], ["sukcesy/12.jpg", "MWiM, 🥇 Zosia Ciszek"], ["sukcesy/13.jpg", "MWiM, 🥉 Michał Siejek"], ["sukcesy/14.jpg", "MWiM, 🥇 Karolina Szaniawska"], ["sukcesy/15.jpg", "MWiM, 🥇 Karolina Klusek"], ["sukcesy/17.jpg", "M. Siejek (trener) i zawodnicy AJD w Kadrze Mazowsza na 2024 rok"], ["sukcesy/18.jpg", "Karolina Szaniawska, 2024"], ["sukcesy/19.jpg", "M. Siejek (trener), K. Klusek, N. Miłoszewska, K. Szaniawska, 2020"], ["sukcesy/20.jpg", "Karolina Wernerowicz, 2022"], ["sukcesy/22.jpg", "Karolina Szaniawska Gajewniki, 2023"], ["sukcesy/23.jpg", "Michał Siejek Gajewniki, 2023"], ["sukcesy/24.jpg", "Karolina Szaniawska Sosnowice, 2023"], ["sukcesy/25.jpg", "Michał Siejek Bogusławice, 2023"], ["sukcesy/27.jpg", "2023: 🥉 Akademia Jeździecka Dawidy w składzie (od lewej):"], ["sukcesy/29.jpg", "Zuzanna Sasin Warszawa, 202"], ["sukcesy/30.jpg", "Michalina Lewandowska Kraków, 2023"], ["sukcesy/31.jpg", "Zosia Ciszek Sopot, 2022"], ["sukcesy/32.jpg", "Karolina Klusek Poznań, 2016"], ["sukcesy/34.jpg", "Ola Czarnecka Sopot, 2024"], ["sukcesy/35.jpg", "Julek Laskowski Sopot, 2023"], ["sukcesy/36.jpg", "Kalina Sierakowska Sopot, 2022"], ["sukcesy/37.jpg", "Gaba Lewandowska Sopot, 2022"], ["sukcesy/39.jpg", "Michał Siejek Warszawa, 2025"], ["sukcesy/40.jpg", "Aleksandra Półgrabska Barczewo, 2025"]],
- hofGal:[["hof/03.jpg", "Aleksandra Czarnecka & Karolina Zielińska, 2024/25"], ["hof/04.jpg", "Aleksandra Czarnecka 2023/24"], ["hof/05.jpg", "Julian Laskowski 2022/23"], ["hof/07.jpg", "Zuzanna Sasin 2024/25"], ["hof/08.jpg", "Julia Zujkiewicz 2023/24"], ["hof/09.jpg", "Julia Niedzielska 2022/23"], ["hof/11.jpg", "Natalia Słomka 2024/25"], ["hof/12.jpg", "Zuzanna Sasin 2023"], ["hof/13.jpg", "Anna Miłoszewska 2022/23"], ["hof/15.jpg", "Zosia Ciszek 2022/23"], ["hof/16.jpg", "Anna Miłoszewska 2022/23"], ["hof/17.jpg", "Karolina Szaniawska 2022/23"], ["hof/18.jpg", "AJD Fail Master 2022/23"], ["hof/20.jpg", "AJD Active Horse (2024/25)"], ["hof/21.jpg", "Juultje (2024/25, 2023/24, 2022/23)"], ["hof/22.jpg", "Jagienka (2024/25, 2023/24)"], ["hof/23.jpg", "Ombos Zilverster (2024/25, 2023"], ["hof/24.jpg", "Bonny EL (2024/25, 2023/24)"], ["hof/25.jpg", "Banda (2024/25, 2022/23)"], ["hof/26.jpg", "Jefferson Airplane (2023"], ["hof/27.jpg", "AJD Active Horse (2023/24)"]]
+ sukcesyGal:[["sukcesy/03.jpg", "PP, 🥈 Karolina Zielińska Jakubowice, 2024"], ["sukcesy/04.jpg", "HPP, 🥇 Zuza Kaleta Sopot, 2022"], ["sukcesy/05.jpg", "HMPM, 🥇 Zosia Ciszek Sopot, 2021"], ["sukcesy/06.jpg", "HPP, 🥉 Lena Jarecka Leszno, 2018"], ["sukcesy/08.jpg", "MWiM, 🥈 Lena Rasztawicka Warka, 2024"], ["sukcesy/09.jpg", "HPWiM, 🥇 Ola Czarnecka Beckersport, 2024"], ["sukcesy/10.jpg", "MWiM, 🥇 Julka Zujkiewicz Kozienice, 2023"], ["sukcesy/11.jpg", "HPWiM, 🥈 Ania Miłoszewska Bobrowy Staw, 2023"], ["sukcesy/12.jpg", "MWiM, 🥇 Zosia Ciszek Wiktorowo, 2021"], ["sukcesy/13.jpg", "MWiM, 🥉 Michał Siejek Józefin, 2020"], ["sukcesy/14.jpg", "MWiM, 🥇 Karolina Szaniawska Poczernin, 2018"], ["sukcesy/15.jpg", "MWiM, 🥇 Karolina Klusek Słupno, 2017"], ["sukcesy/17.jpg", "M. Siejek (trener) i zawodnicy AJD w Kadrze Mazowsza na 2024 rok"], ["sukcesy/18.jpg", "Karolina Szaniawska, 2024"], ["sukcesy/19.jpg", "M. Siejek (trener), K. Klusek, N. Miłoszewska, K. Szaniawska, 2020"], ["sukcesy/20.jpg", "Karolina Wernerowicz, 2022"], ["sukcesy/22.jpg", "Karolina Szaniawska Gajewniki, 2023"], ["sukcesy/23.jpg", "Michał Siejek Gajewniki, 2023"], ["sukcesy/24.jpg", "Karolina Szaniawska Sosnowice, 2023"], ["sukcesy/25.jpg", "Michał Siejek Bogusławice, 2023"], ["sukcesy/27.jpg", "2023: 🥉 Akademia Jeździecka Dawidy w składzie (od lewej): Zuzanna Kaleta & Illuminati Michał Siejek & Hamilton Julia Niedzielska & Epopeja…"], ["sukcesy/29.jpg", "Zuzanna Sasin Warszawa, 2025"], ["sukcesy/30.jpg", "Michalina Lewandowska Kraków, 2023"], ["sukcesy/31.jpg", "Zosia Ciszek Sopot, 2022"], ["sukcesy/32.jpg", "Karolina Klusek Poznań, 2016"], ["sukcesy/34.jpg", "Ola Czarnecka Sopot, 2024"], ["sukcesy/35.jpg", "Julek Laskowski Sopot, 2023"], ["sukcesy/36.jpg", "Kalina Sierakowska Sopot, 2022"], ["sukcesy/37.jpg", "Gaba Lewandowska Sopot, 2022"], ["sukcesy/39.jpg", "Michał Siejek Warszawa, 2025"], ["sukcesy/40.jpg", "Aleksandra Półgrabska Barczewo, 2025"]],
+ hofGal:[["hof/03.jpg", "Aleksandra Czarnecka & Karolina Zielińska, 2024/25"], ["hof/04.jpg", "Aleksandra Czarnecka 2023/24"], ["hof/05.jpg", "Julian Laskowski 2022/23"], ["hof/07.jpg", "Zuzanna Sasin 2024/25"], ["hof/08.jpg", "Julia Zujkiewicz 2023/24"], ["hof/09.jpg", "Julia Niedzielska 2022/23"], ["hof/11.jpg", "Natalia Słomka 2024/25"], ["hof/12.jpg", "Zuzanna Sasin 2023/24"], ["hof/13.jpg", "Anna Miłoszewska 2022/23"], ["hof/15.jpg", "Zosia Ciszek 2022/23"], ["hof/16.jpg", "Anna Miłoszewska 2022/23"], ["hof/17.jpg", "Karolina Szaniawska 2022/23"], ["hof/18.jpg", "AJD Fail Master 2022/23"], ["hof/20.jpg", "AJD Active Horse (2024/25)"], ["hof/21.jpg", "Juultje (2024/25, 2023/24, 2022/23)"], ["hof/22.jpg", "Jagienka (2024/25, 2023/24)"], ["hof/23.jpg", "Ombos Zilverster (2024/25, 2023/24)"], ["hof/24.jpg", "Bonny EL (2024/25, 2023/24)"], ["hof/25.jpg", "Banda (2024/25, 2022/23)"], ["hof/26.jpg", "Jefferson Airplane (2023/24, 2022/23)"], ["hof/27.jpg", "AJD Active Horse (2023/24)"]]
 };
 const img=(id,alt,cls='')=>`<img class="img ${cls}" src="${P+id}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;ph&quot;>Zdjęcie z obecnej strony<br>${alt.replace(/'/g,'')}</div>'">`;
 
@@ -864,7 +868,7 @@ sukcesy:()=>head('Klub AJD','Największe sukcesy','Medale i powołania naszych z
 </div></section>`,
 
 'hall-of-fame':()=>head('Klub AJD','Hall of fame','Nagrody klubowe przyznawane od sezonu 2022/23.',subnav('klub','hall-of-fame'))+`
-<section><div class="wrap"><div class="hof">${HOF.map(h=>`<article class="award">${h[3]?`<div style="aspect-ratio:16/9">${img(IMG.hof[h[3]],h[0])}</div>`:''}<span class="label" style="color:var(--acc)">${h[1]}</span><h3>${h[0]}</h3><dl>${h[2].map(r=>`<dt class="num">${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></article>`).join('')}</div></div></section>
+<section><div class="wrap"><div class="hof">${HOF.map(h=>`<article class="award">${h[3]?`<div class="award-pic">${img(IMG.hof[h[3]],h[0])}</div>`:''}<span class="label" style="color:var(--acc)">${h[1]}</span><h3>${h[0]}</h3><dl>${h[2].map(r=>`<dt class="num">${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></article>`).join('')}</div></div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="sec-h"><span class="label">Galeria</span><h2>Laureaci</h2></div>
   <div class="figs">${IMG.hofGal.map(g=>`<figure>${img(g[0],g[1]||'Zdjęcie AJD')}${g[1]?`<figcaption>${g[1]}</figcaption>`:''}</figure>`).join('')}</div>

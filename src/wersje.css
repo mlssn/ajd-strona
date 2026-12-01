@@ -235,10 +235,11 @@ html[data-v="c"] .price-card td b,html[data-v="c"] .walks b,html[data-v="c"] .me
 .rider:hover .rp .img{transform:scale(1.03)}
 .rider .pips{min-height:0}
 @media (max-width:520px){.roster{grid-template-columns:1fr 1fr;gap:18px 12px}.rider b{font-size:1.05rem}}
-.figs{columns:4 220px;column-gap:14px}
-.figs figure{break-inside:avoid;margin:0 0 14px}
-.figs .img{height:auto;display:block}
-.figs figcaption{font-size:.88rem;color:var(--muted);padding:6px 0 0;line-height:1.35}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px 16px;align-items:start}
+.figs figure{margin:0;min-width:0}
+.figs .img,.figs .ph{aspect-ratio:1/1;height:auto;display:block}
+.figs figcaption{font-size:.88rem;color:var(--muted);padding:8px 0 0;line-height:1.35}
+@media (max-width:520px){.figs{grid-template-columns:1fr 1fr;gap:18px 10px}}
 .posters{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px 18px;border-top:0}
 .posters li{border-bottom:0;padding:0}
 .poster{aspect-ratio:4/5;margin-bottom:8px;overflow:hidden;background:var(--alt)}
@@ -270,3 +271,6 @@ html[data-v="b"] .next-ev{background:var(--bordo);color:#fff;border:0}html[data-
 html[data-v="b"] .podium b{text-transform:uppercase;font-weight:700}
 html[data-v="c"] .podium-box{border-top:1px solid var(--ink)}
 html[data-v="c"] .podium b{font-weight:700;letter-spacing:-.01em}
+/* kadrowanie zdjęć: ludzie mają głowy w górnej części kadru */
+.img{object-position:50% 28%}
+.award-pic{aspect-ratio:4/3;overflow:hidden;background:var(--alt)}
