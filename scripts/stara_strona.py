@@ -24,10 +24,28 @@ while queue and len(pages) < 60:
     for m in re.finditer(r'href="(/[^"#?]*)"', t):
         q = urllib.parse.unquote(html.unescape(m.group(1))).rstrip('/') or '/'
         if q not in seen and not q.startswith('/_') and '.' not in q.split('/')[-1]: queue.append(q)
+from concurrent.futures import ThreadPoolExecutor
+import glob
 rows = []
+def fetch_img(job):
+    slug, n, url, big = job
+    d = f'zrodla/zdjecia/{slug}'
+    old = glob.glob(f'{d}/{n:02d}.*')
+    if old: return old[0], None
+    os.makedirs(d, exist_ok=True)
+    try: data, ct = get(big)
+    except Exception:
+        try: data, ct = get(url)
+        except Exception as e: return None, e
+    ext = {'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif'}.get(ct.split(';')[0], 'jpg')
+    f = f'{d}/{n:02d}.{ext}'; open(f, 'wb').write(data); return f, None
 for p, t in pages:
     slug = p.strip('/').replace('/', '__') or 'start'
+    # świeży HTML tuż przed pobraniem zdjęć: adresy zdjęć Google Sites szybko wygasają
+    try: t = get(BASE + urllib.parse.quote(p))[0].decode('utf-8', 'replace')
+    except Exception: pass
     open(f'zrodla/strony/{slug}.html', 'w').write(t)
+    jobs = []; meta = {}
     plain = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', t, flags=re.S)
     n = 0
     for m in re.finditer(r'<img[^>]+src="(https://[^"]*googleusercontent[^"]*)"', plain):
@@ -35,15 +53,12 @@ for p, t in pages:
         before = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', plain[max(0, m.start()-600):m.start()]))).strip()[-120:]
         after = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', plain[m.end():m.end()+600]))).strip()[:120]
         big = re.sub(r'=w\d+(-h\d+)?[^?&]*', '=w1600', url) if '=w' in url else url
-        d = f'zrodla/zdjecia/{slug}'; os.makedirs(d, exist_ok=True)
-        try:
-            data, ct = get(big)
-        except Exception:
-            try: data, ct = get(url)
-            except Exception as e: print('BŁĄD zdjęcia', slug, n, e); continue
-        ext = {'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif'}.get(ct.split(';')[0], 'jpg')
-        f = f'{d}/{n:02d}.{ext}'; open(f, 'wb').write(data)
-        rows.append('\t'.join([slug, str(n), f, url, before.replace('\t', ' '), after.replace('\t', ' ')]))
-        print('OK', f, len(data), flush=True)
+        jobs.append((slug, n, url, big)); meta[n] = (url, before, after)
+    with ThreadPoolExecutor(8) as ex:
+        for (sl, n, url, big), (f, e) in zip(jobs, ex.map(fetch_img, jobs)):
+            if f is None: print('BŁĄD zdjęcia', sl, n, e, flush=True); continue
+            u, before, after = meta[n]
+            rows.append('\t'.join([sl, str(n), f, u, before.replace('\t', ' '), after.replace('\t', ' ')]))
+            print('OK', f, flush=True)
 open('zrodla/zdjecia.tsv', 'w').write('strona\tnr\tplik\turl\tprzed\tpo\n' + '\n'.join(rows) + '\n')
 print('stron', len(pages), 'zdjęć', len(rows))
