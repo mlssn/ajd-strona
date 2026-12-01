@@ -1,0 +1,38 @@
+# Pobiera zdjęcia ze starej strony (Google Sites) do public/img na podstawie scripts/zdjecia.txt
+# i zapisuje je w repo. Uruchamia się samo po zmianie listy (albo ręcznie: Actions → zdjecia → Run workflow).
+name: zdjecia
+on:
+  push:
+    paths: ['scripts/zdjecia.txt', '.github/workflows/zdjecia.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: zdjecia-${{ github.ref }}, cancel-in-progress: false }
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz brakujące zdjęcia
+        run: |
+          mkdir -p public/img
+          bad=0
+          while read -r name url; do
+            [ -z "$name" ] && continue
+            [ -s "public/img/$name" ] && continue
+            if curl -fsSL --retry 3 -A "Mozilla/5.0" -o "public/img/$name" "$url"; then
+              echo "OK  $name $(stat -c%s public/img/$name) B $(file -b --mime-type public/img/$name)"
+            else
+              echo "BŁĄD $name"; rm -f "public/img/$name"; bad=$((bad+1))
+            fi
+          done < scripts/zdjecia.txt
+          echo "Nieudane: $bad"
+      - name: Zapisz w repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/img
+          git diff --cached --quiet && { echo "Brak nowych zdjęć"; exit 0; }
+          git commit -m "Zdjęcia ze starej strony (automatycznie)"
+          git pull --rebase
+          git push

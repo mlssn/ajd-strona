@@ -1,0 +1,203 @@
+
+/* ===== szybkie wejścia (zamiast planu parkuru) ===== */
+.quick{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.quick a{display:grid;gap:6px;align-content:start;text-decoration:none;padding:22px 22px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:128px}
+.quick b{font:600 1.45rem/1.12 var(--f-head)}
+.quick small{color:var(--muted);font-size:.92rem}
+.quick a::after{content:"→";color:var(--acc);font-weight:700;margin-top:auto}
+.quick a:hover{background:var(--alt)}
+.quick a:hover b{color:var(--acc)}
+@media (max-width:860px){.quick{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.quick a{padding:16px 14px;min-height:0}.quick b{font-size:1.2rem}}
+
+/* ===== przełącznik wersji (tymczasowo, w nagłówku) ===== */
+.vsw{display:flex;align-items:stretch;border:1px solid currentColor;font:700 12px/1 system-ui,-apple-system,sans-serif;letter-spacing:.04em;color:var(--ink)}
+.vsw span{padding:8px 8px;opacity:.65;text-transform:uppercase;font-size:10px;align-self:center}
+.vsw button{all:unset;cursor:pointer;padding:8px 10px;border-left:1px solid currentColor}
+.vsw button.on{background:var(--bordo);color:#fff}
+.vsw button:focus-visible{outline:2px solid var(--bordo);outline-offset:1px}
+.topbar .vsw{grid-column:1;grid-row:1;justify-self:start;align-self:center}
+.vsw-m{display:none}
+@media (max-width:980px){.topbar>.wrap>.vsw{display:none}.vsw-m{display:flex;justify-self:start;width:max-content}.mobile-inner{display:grid;gap:22px}}
+html[data-v="b"] .topbar>.wrap>.vsw{color:#fff}
+html[data-v="b"] .topbar .vsw button.on{background:#fff;color:var(--bordo)}
+@media (min-width:981px){
+ html[data-v="b"] .topbar .wrap,html[data-v="c"] .topbar .wrap{grid-template-columns:auto 1fr auto auto!important}
+ html[data-v="b"] .topbar>.wrap>.vsw,html[data-v="c"] .topbar>.wrap>.vsw{grid-column:3;justify-self:end}
+ html[data-v="b"] .cta,html[data-v="c"] .cta{grid-column:4}}
+
+/* ================= A — KLASYCZNY KLUB ================= */
+html[data-v="a"]{--f-sport:"Source Sans 3",system-ui,sans-serif;--alt:#faf8f4}
+html[data-v="a"] .label{font:600 .74rem/1.1 var(--f-body);letter-spacing:.2em}
+html[data-v="a"] .menu>a,html[data-v="a"] .menu>.grp>button{font:600 .8rem/1 var(--f-body);letter-spacing:.18em;padding:16px 16px}
+html[data-v="a"] .cta{font:600 .78rem/1 var(--f-body);letter-spacing:.16em}
+html[data-v="a"] .btn{font:600 .8rem/1 var(--f-body);letter-spacing:.16em;padding:16px 24px;border-width:1px}
+html[data-v="a"] .btn.dark{background:transparent;color:var(--acc)}
+html[data-v="a"] .hero h1 em{font-style:italic;color:var(--acc)}
+/* pasy jasne zamiast czarnych, liczby szeryfem w bordo */
+html[data-v="a"] .ticker{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+html[data-v="a"] .ticker .wrap>div{border-left-color:var(--line)}
+html[data-v="a"] .ticker b,html[data-v="a"] .tally b,html[data-v="a"] .fee b{font:600 clamp(2.6rem,4.6vw,3.4rem)/1 var(--f-head);color:var(--acc)}
+html[data-v="a"] .ticker span{font:400 .95rem/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+html[data-v="a"] .subnav{background:var(--alt);color:var(--ink);border-bottom:1px solid var(--line)}
+html[data-v="a"] .subnav a{color:var(--muted);font:600 .76rem/1 var(--f-body);letter-spacing:.16em}
+html[data-v="a"] .subnav a:hover{color:var(--ink)}
+html[data-v="a"] .subnav a.on{background:transparent;color:var(--acc)}
+html[data-v="a"] .tally,html[data-v="a"] .fees{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+html[data-v="a"] .tally div,html[data-v="a"] .fee{border-left-color:var(--line);color:var(--ink)}
+html[data-v="a"] .tally .label{color:var(--acc)!important}
+html[data-v="a"] .tally .muted,html[data-v="a"] .fee .muted{color:var(--muted)}
+html[data-v="a"] .fee.alt{background:var(--bordo)}html[data-v="a"] .fee.alt b{color:#fff}
+html[data-v="a"] .callout{background:var(--alt);color:var(--ink);border:1px solid var(--line)}
+html[data-v="a"] .callout .label{color:var(--acc)}
+html[data-v="a"] .callout .ph-num{font:600 clamp(2rem,4.4vw,2.8rem)/1 var(--f-head);color:var(--acc)}
+html[data-v="a"] .chip{font:600 .78rem/1 var(--f-body);letter-spacing:.14em}
+html[data-v="a"] .tiers,html[data-v="a"] .comp-tabs{border-color:var(--bordo)}
+html[data-v="a"] .chip{border-left-color:var(--bordo);color:var(--acc)}
+html[data-v="a"] .chip.on{background:var(--bordo);color:#fff}
+html[data-v="a"] .cal-year,html[data-v="a"] .press,html[data-v="a"] .rules,html[data-v="a"] .classes,html[data-v="a"] .past-ev,html[data-v="a"] .tbl-wrap,html[data-v="a"] .contact-grid{border-top-color:var(--bordo)}
+html[data-v="a"] .ev .d,html[data-v="a"] .yr>b,html[data-v="a"] .cls .h,html[data-v="a"] .cc .big,html[data-v="a"] .comp-side .medals span{font-family:var(--f-head);font-weight:600}
+html[data-v="a"] .rules li::before,html[data-v="a"] .legend .n{font-family:var(--f-head);font-weight:600}
+html[data-v="a"] .k-szk{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+html[data-v="a"] .door li{font:600 .76rem/1 var(--f-body);letter-spacing:.14em}
+html[data-v="a"] .foot{background:var(--bordo);color:var(--krem)}
+html[data-v="a"] .foot h4{color:#e8c9a0}
+html[data-v="a"] .foot a{color:var(--krem)}
+html[data-v="a"] .foot .copy{border-top-color:rgba(255,239,202,.25);color:#e8c9a0}
+
+/* ================= B — SPORTOWY ================= */
+html[data-v="b"]{--f-head:"Barlow Condensed","Arial Narrow",sans-serif;--f-body:"Barlow",system-ui,sans-serif;--alt:#f3f2f0;--line:#e2e0dc}
+html[data-v="b"] body{font-size:16.5px}
+html[data-v="b"] h1,html[data-v="b"] h2,html[data-v="b"] h3{font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:.95}
+html[data-v="b"] .label{font-weight:800}
+/* nagłówek: bordo pas, logo po lewej, menu w linii */
+html[data-v="b"] .topbar{background:var(--bordo);color:#fff;border-bottom:0}
+html[data-v="b"] .brand svg{fill:#fff;height:58px}
+html[data-v="b"] .cta{background:#fff;color:var(--bordo);font-weight:800}
+html[data-v="b"] .burger{color:#fff}
+html[data-v="b"] body::before{background:var(--bordo)}
+@media (min-width:981px){
+ html[data-v="b"] .topbar .wrap{grid-template-columns:auto 1fr auto;padding-block:10px}
+ html[data-v="b"] .brand{grid-column:1}
+ html[data-v="b"] .menu{grid-column:2;grid-row:1;border-top:0;margin:0;justify-content:flex-end;gap:0}
+ html[data-v="b"] .menu>a,html[data-v="b"] .menu>.grp>button{color:#fff;font-size:1.02rem;letter-spacing:.06em;padding:14px 13px;border-bottom:0}
+ html[data-v="b"] .menu>a:hover,html[data-v="b"] .menu>.grp>button:hover,html[data-v="b"] .menu>.grp.open>button,html[data-v="b"] .menu>a.on,html[data-v="b"] .menu>.grp.on>button{color:#fff;background:rgba(0,0,0,.22)}
+ html[data-v="b"] .drop{top:calc(100% + 10px)}
+}
+html[data-v="b"] .mobile.open{background:#fff;color:var(--ink)}
+html[data-v="b"] .mobile a{font:800 1.5rem/1.1 var(--f-head);text-transform:uppercase}
+/* hero: zdjęcie na całą szerokość, tekst na bordo */
+html[data-v="b"] .hero{border-bottom:0}
+html[data-v="b"] .hero .wrap{grid-template-columns:1fr;position:relative}
+html[data-v="b"] .hero .shot{grid-area:1/1;min-height:600px}
+html[data-v="b"] .hero .shot .ph{background:repeating-linear-gradient(135deg,#bdb7ad 0 10px,#c9c3b9 10px 20px)}
+html[data-v="b"] .hero .intro{grid-area:1/1;align-self:end;border-left:0;padding:44px max(18px,calc((100vw - 1200px)/2 + 18px));max-width:900px;position:relative;z-index:1;gap:16px}
+html[data-v="b"] .hero .intro>.label{background:#151515;color:#fff;justify-self:start;padding:8px 10px;opacity:1!important}
+html[data-v="b"] .hero h1{font-size:clamp(3rem,7.6vw,6rem);color:#fff;line-height:.98}
+html[data-v="b"] .hero h1 span{background:var(--bordo);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html[data-v="b"] .hero h1 em{font-style:normal}
+html[data-v="b"] .hero h1::after{display:none}
+html[data-v="b"] .hero .intro p{background:#fff;color:var(--ink);padding:14px 16px;max-width:54ch;font-size:1.05rem}
+html[data-v="b"] .btn{font-weight:800;letter-spacing:.06em;font-size:1.02rem;border:0;background:#151515;color:#fff}
+html[data-v="b"] .btn.fill,html[data-v="b"] .btn.dark{background:var(--bordo)}
+html[data-v="b"] .btns .btn+.btn{border-left:0}
+@media (max-width:860px){html[data-v="b"] .hero .shot{min-height:520px}html[data-v="b"] .hero .intro{padding:24px 18px;order:0}}
+html[data-v="b"] .ticker b{color:#fff}
+html[data-v="b"] .ticker b::first-letter{color:inherit}
+/* nagłówek podstrony: bordo, do lewej */
+html[data-v="b"] .pagehead{background:#151515;color:#fff;border-bottom:0}
+html[data-v="b"] .pagehead .wrap{justify-items:start;text-align:left;padding-block:40px 34px}
+html[data-v="b"] .pagehead h1{font-size:clamp(3rem,7vw,5.2rem)}
+html[data-v="b"] .pagehead p{color:#cfcfcf}
+html[data-v="b"] .crumbs{justify-content:flex-start;color:#e98a8e}
+html[data-v="b"] .subnav{background:var(--bordo)}
+html[data-v="b"] .subnav .wrap{justify-content:flex-start}
+html[data-v="b"] .subnav a{color:#f2d2d3;font-weight:800;letter-spacing:.06em;font-size:1rem}
+html[data-v="b"] .subnav a.on{background:#151515;border-bottom-color:#151515}
+html[data-v="b"] .sec-h h2{font-size:clamp(2.4rem,5.4vw,3.8rem)}
+html[data-v="b"] .door{border:0;background:var(--alt)}
+html[data-v="b"] .door .txt{border-top:6px solid var(--bordo)}
+html[data-v="b"] .door h3{font-size:2.4rem}
+html[data-v="b"] .quick{border:0;gap:4px;background:transparent}
+html[data-v="b"] .quick a{border:0;background:var(--alt);border-top:5px solid var(--bordo)}
+html[data-v="b"] .quick a:hover{background:#151515;color:#fff}
+html[data-v="b"] .quick a:hover b,html[data-v="b"] .quick a:hover small{color:#fff}
+html[data-v="b"] .quick b{font-size:1.6rem}
+html[data-v="b"] .rider b,html[data-v="b"] .past-ev b,html[data-v="b"] .press a{font-weight:700;text-transform:uppercase}
+html[data-v="b"] .coach div.t{border-top-width:6px}
+html[data-v="b"] .award{border-top-width:6px}
+html[data-v="b"] .chip.on{background:var(--bordo)}
+
+/* ================= C — NOWOCZESNY, DUŻO BIELI ================= */
+html[data-v="c"]{--f-head:"Manrope",system-ui,sans-serif;--f-body:"Manrope",system-ui,sans-serif;--f-sport:"Manrope",system-ui,sans-serif;--line:#ececec;--alt:#f7f7f7;--muted:#666;--ink:#111}
+html[data-v="c"] body{font-size:16.5px}
+html[data-v="c"] h1,html[data-v="c"] h2,html[data-v="c"] h3{font-weight:800;letter-spacing:-.03em;line-height:1}
+html[data-v="c"] .label{font:700 .78rem/1.1 var(--f-body);letter-spacing:.02em;text-transform:none}
+@media (min-width:981px){
+ html[data-v="c"] .topbar .wrap{grid-template-columns:auto 1fr auto;padding-block:14px}
+ html[data-v="c"] .brand{grid-column:1}
+ html[data-v="c"] .brand svg{height:56px}
+ html[data-v="c"] .menu{grid-column:2;grid-row:1;border-top:0;margin:0;justify-content:flex-end;gap:4px}
+ html[data-v="c"] .menu>a,html[data-v="c"] .menu>.grp>button{font:500 .98rem/1 var(--f-body);letter-spacing:0;text-transform:none;padding:12px 12px;color:#333}
+ html[data-v="c"] .menu>a.on,html[data-v="c"] .menu>.grp.on>button{border-bottom-color:var(--bordo);color:var(--ink);font-weight:700}
+}
+html[data-v="c"] .topbar{border-bottom-color:var(--line)}
+html[data-v="c"] .cta{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font:700 .92rem/1 var(--f-body);letter-spacing:0;text-transform:none;padding:12px 18px}
+html[data-v="c"] .mobile a{font:700 1.4rem/1.2 var(--f-body);letter-spacing:-.02em}
+/* hero: najpierw duży tytuł, potem szerokie zdjęcie */
+html[data-v="c"] .hero{border-bottom:0}
+html[data-v="c"] .hero .wrap{grid-template-columns:1fr;max-width:1200px;padding:0 max(18px,env(safe-area-inset-left,0px))}
+html[data-v="c"] .hero .intro{order:1;border-left:0;padding:72px 0 40px;gap:24px;grid-template-columns:1fr auto;align-items:end}
+html[data-v="c"] .hero .intro>.label,html[data-v="c"] .hero h1{grid-column:1/-1}
+html[data-v="c"] .hero h1{font-size:clamp(2.8rem,7vw,5.8rem);max-width:13ch;letter-spacing:-.04em}
+html[data-v="c"] .hero h1 em{font-style:normal;color:var(--acc)}
+html[data-v="c"] .hero h1::after{display:none}
+html[data-v="c"] .hero .intro p{font-size:1.1rem;color:#555}
+html[data-v="c"] .hero .shot{order:2;min-height:440px}
+@media (max-width:860px){html[data-v="c"] .hero .intro{grid-template-columns:1fr;padding:40px 0 28px}html[data-v="c"] .hero .shot{min-height:260px}}
+html[data-v="c"] .btn{font:700 .98rem/1 var(--f-body);letter-spacing:0;text-transform:none;padding:17px 24px;border-width:1.5px;border-color:var(--ink);color:var(--ink)}
+html[data-v="c"] .btn.fill{background:var(--bordo);border-color:var(--bordo);color:#fff}
+html[data-v="c"] .btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+html[data-v="c"] .btns{gap:10px}
+html[data-v="c"] .btns .btn+.btn{border-left-width:1.5px}
+/* pasy: biel i jasna szarość zamiast czerni */
+html[data-v="c"] .ticker{background:var(--paper);color:var(--ink);border-block:1px solid var(--line);margin-top:48px}
+html[data-v="c"] .ticker .wrap>div{border-left-color:var(--line);padding-block:34px}
+html[data-v="c"] .ticker b,html[data-v="c"] .tally b,html[data-v="c"] .fee b{font:800 clamp(2.4rem,4.4vw,3.2rem)/1 var(--f-body);letter-spacing:-.04em;color:var(--ink)}
+html[data-v="c"] .ticker span{font:500 .92rem/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)}
+html[data-v="c"] .pagehead .wrap{justify-items:start;text-align:left;padding-block:56px 40px}
+html[data-v="c"] .pagehead h1{font-size:clamp(2.6rem,6vw,4.4rem);letter-spacing:-.04em}
+html[data-v="c"] .crumbs{justify-content:flex-start}
+html[data-v="c"] .subnav{background:var(--paper);border-bottom:1px solid var(--line)}
+html[data-v="c"] .subnav .wrap{justify-content:flex-start}
+html[data-v="c"] .subnav a{color:var(--muted);font:600 .95rem/1 var(--f-body);letter-spacing:0;text-transform:none;padding:16px 14px}
+html[data-v="c"] .subnav a:hover{color:var(--ink)}
+html[data-v="c"] .subnav a.on{background:transparent;color:var(--ink);border-bottom-color:var(--bordo)}
+html[data-v="c"] .tally,html[data-v="c"] .fees{background:var(--alt);color:var(--ink)}
+html[data-v="c"] .tally div,html[data-v="c"] .fee{border-left-color:#e4e4e4;color:var(--ink)}
+html[data-v="c"] .tally .label{color:var(--acc)!important}
+html[data-v="c"] .tally .muted,html[data-v="c"] .fee .muted{color:var(--muted)}
+html[data-v="c"] .fee.alt{background:var(--bordo)}html[data-v="c"] .fee.alt b{color:#fff}
+html[data-v="c"] .callout{background:var(--alt);color:var(--ink)}
+html[data-v="c"] .callout .label{color:var(--muted)}
+html[data-v="c"] .chip{font:600 .9rem/1 var(--f-body);letter-spacing:0;text-transform:none}
+html[data-v="c"] .tiers,html[data-v="c"] .comp-tabs{border-color:#d6d6d6}
+html[data-v="c"] .chip{border-left-color:#d6d6d6}
+html[data-v="c"] .chip.on{background:var(--ink)}
+html[data-v="c"] .ev .kind,html[data-v="c"] .rider .tier,html[data-v="c"] th,html[data-v="c"] details.past summary,html[data-v="c"] .past-ev span,html[data-v="c"] .door li{letter-spacing:.02em;text-transform:none}
+html[data-v="c"] .door{border:0}
+html[data-v="c"] .door .txt{padding:20px 0 0}
+html[data-v="c"] .door h3{font-size:1.8rem;display:flex;justify-content:space-between;gap:12px}
+html[data-v="c"] .door h3::after{content:"→";color:var(--acc)}
+html[data-v="c"] .door .label{color:var(--muted)}
+html[data-v="c"] .quick b{font-size:1.2rem;letter-spacing:-.02em;font-weight:700}
+html[data-v="c"] .coach div.t,html[data-v="c"] .award{border-top-width:1px;border-top-color:var(--ink)}
+html[data-v="c"] .cal-year,html[data-v="c"] .press,html[data-v="c"] .rules,html[data-v="c"] .classes,html[data-v="c"] .past-ev,html[data-v="c"] .tbl-wrap,html[data-v="c"] .contact-grid{border-top-color:var(--ink)}
+html[data-v="c"] .rider b,html[data-v="c"] .past-ev b,html[data-v="c"] .press a{font-weight:700;letter-spacing:-.01em}
+html[data-v="c"] .foot{background:var(--alt);color:var(--ink);border-top:1px solid var(--line)}
+html[data-v="c"] .foot svg{fill:var(--bordo)}
+html[data-v="c"] .foot h4{color:var(--muted)}
+html[data-v="c"] .foot a{color:var(--ink)}
+html[data-v="c"] .foot a:hover{color:var(--acc)}
+html[data-v="c"] .foot .copy{border-top-color:#e2e2e2;color:var(--muted)}
+html[data-v="b"] .btn[style*="color"]{color:#fff!important}

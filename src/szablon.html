@@ -1,0 +1,777 @@
+<title>Akademia Jeździecka Dawidy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap">
+<style>
+/* AJD v3 — miks: baza A (szeryf, cienkie linie, logo na środku), sport B (wąski krój wersalikami, czarne pasy, duże liczby), biel C. Zawsze jasna, zero zaokrągleń. */
+:root{
+  color-scheme:light;
+  --bordo:#7b181c; --krem:#ffefca; --black:#151515;
+  --paper:#ffffff; --alt:#f6f4f1; --surface:#ffffff; --ink:#1b1b1b; --muted:#625c57; --line:#e3ddd3;
+  --sand:#efe6d2; --sand-line:#ddcfae; --acc:#7b181c;
+  --gold:#c39a3a; --silver:#9aa3a8; --bronze:#a8653d;
+  --f-head:"Cormorant Garamond",Georgia,serif;
+  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-sport:"Barlow Condensed","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;border-radius:0!important}
+body{background:var(--paper);color:var(--ink);font:17px/1.6 var(--f-body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.005em}
+p{margin:0}
+.label{font:700 .8rem/1 var(--f-sport);letter-spacing:.14em;text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.prose{display:grid;gap:14px;max-width:64ch}
+.prose a{color:var(--acc)}
+
+/* nagłówek: logo na środku, menu pod nim */
+.note{background:var(--alt);color:var(--muted);font-size:.82rem;border-bottom:1px solid var(--line)}
+.note .wrap{padding-block:7px}
+.topbar{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);position:relative;z-index:20}
+.topbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px 18px;padding-block:16px 0}
+.brand{grid-column:2;grid-row:1;justify-self:center}
+.brand svg{display:block;height:78px;width:auto;fill:var(--bordo)}
+.cta{grid-column:3;grid-row:1;justify-self:end;align-self:center;background:var(--bordo);color:#fff;text-decoration:none;font:700 .9rem/1 var(--f-sport);letter-spacing:.1em;text-transform:uppercase;padding:13px 18px;white-space:nowrap}
+.menu{grid-column:1/-1;grid-row:2;justify-self:center;display:flex;gap:6px;border-top:1px solid var(--line);width:100%;justify-content:center;margin-top:6px}
+.menu>a,.menu>.grp>button{all:unset;cursor:pointer;font:700 .95rem/1 var(--f-sport);letter-spacing:.12em;text-transform:uppercase;padding:16px 14px;color:var(--ink);white-space:nowrap;border-bottom:2px solid transparent}
+.menu>a:hover,.menu>.grp>button:hover,.menu>.grp.open>button{color:var(--acc)}
+.menu>a.on,.menu>.grp.on>button{border-bottom-color:var(--bordo);color:var(--acc)}
+.grp{position:relative}
+.grp>button::after{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 0 3px 8px}
+.drop{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:260px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--bordo);box-shadow:0 14px 30px rgba(0,0,0,.08);padding:6px 0;display:none;z-index:30}
+.grp.open .drop{display:grid}
+.drop a{text-decoration:none;padding:11px 18px;display:grid;gap:2px}
+.drop a span{font-weight:600}
+.drop a small{color:var(--muted);font-size:.82rem}
+.drop a:hover{background:var(--alt)}
+.burger{all:unset;display:none;cursor:pointer;padding:10px;color:var(--ink);grid-column:3;justify-self:end}
+.burger span{display:block;width:24px;height:2px;background:currentColor;margin:5px 0}
+.mobile{display:none}
+@media (max-width:980px){
+  .topbar{position:sticky;top:env(safe-area-inset-top,0px)}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+  .topbar .wrap{grid-template-columns:auto 1fr auto auto;padding-block:10px}
+  .brand{grid-column:1;justify-self:start}.brand svg{height:52px}
+  .menu{display:none}.cta{grid-column:3;font-size:.8rem;padding:11px 12px}.burger{display:block;grid-column:4}
+  .mobile.open{display:block;background:var(--paper);border-top:1px solid var(--line);max-height:calc(100vh - 72px);overflow:auto}
+  .mobile .wrap{display:grid;gap:22px;padding-block:18px 28px}
+  .mobile h4{margin:0 0 4px;color:var(--acc)}
+  .mobile a{display:block;text-decoration:none;font:600 1.6rem/1.2 var(--f-head);padding:8px 0;border-bottom:1px solid var(--line)}
+}
+@media (max-width:420px){.cta{display:none}}
+
+/* nagłówek podstrony */
+.pagehead{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.pagehead .wrap{padding-block:46px 40px;display:grid;gap:12px;justify-items:center;text-align:center;position:relative;z-index:1}
+.pagehead h1{font-size:clamp(2.6rem,6.4vw,4.6rem)}
+.pagehead p{max-width:56ch;color:var(--muted);font-size:1.1rem}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;color:var(--acc)}
+.crumbs a{text-decoration:none}
+.pagehead .ghost{display:none}
+.subnav{background:var(--black);color:#fff}
+.subnav .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;justify-content:center}
+.subnav a{text-decoration:none;padding:15px 16px;white-space:nowrap;font:700 .92rem/1 var(--f-sport);letter-spacing:.12em;text-transform:uppercase;color:#bdbdbd;border-bottom:3px solid transparent}
+.subnav a:hover{color:#fff}
+.subnav a.on{color:#fff;border-bottom-color:var(--bordo);background:#222}
+@media (max-width:760px){.subnav .wrap{justify-content:flex-start}}
+
+main section{padding-block:64px}
+main section+section{border-top:1px solid var(--line)}
+main section[style*="padding-top:0"]{border-top:0}
+.sec-h{display:grid;gap:10px;margin-bottom:30px}
+.sec-h h2{font-size:clamp(2rem,4.4vw,3rem)}
+.sec-h .label{color:var(--acc)}
+
+/* strona główna: hero A, liczby B */
+.hero{background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;padding:0;max-width:none}
+.hero .intro{display:grid;gap:22px;align-content:center;padding:64px max(18px,calc((100vw - 1200px)/2 + 18px)) 64px max(18px,calc((100vw - 1200px)/2 + 18px));padding-right:56px;min-width:0;order:2;border-left:1px solid var(--line)}
+.hero .intro .label{color:var(--acc)}
+.hero h1{font-size:clamp(2.8rem,5.6vw,5rem)}
+.hero h1::after{content:"";display:block;width:64px;height:2px;background:var(--bordo);margin-top:22px}
+.hero .intro p{font-size:1.12rem;max-width:46ch;color:var(--muted)}
+.hero .shot{order:1;min-height:520px;min-width:0}
+.hero .shot .img,.hero .shot .ph{height:100%}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero .intro{order:1;border-left:0;padding:40px 18px}.hero .shot{order:2;min-height:280px}}
+.btns{display:flex;flex-wrap:wrap;gap:0}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font:700 .95rem/1 var(--f-sport);letter-spacing:.12em;text-transform:uppercase;padding:17px 22px;border:1.5px solid var(--bordo);color:var(--acc);background:transparent}
+.btn.fill,.btn.dark{background:var(--bordo);color:#fff;border-color:var(--bordo)}
+@media (min-width:600px){.btns .btn+.btn{border-left-width:0}}
+.btn .arr{display:inline-block;width:14px;height:1.5px;background:currentColor;position:relative}
+.btn .arr::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+
+.ticker{background:var(--black);color:#fff}
+.ticker .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.ticker .wrap>div{padding:26px 22px;border-left:1px solid #2e2e2e}
+.ticker .wrap>div:first-child{border-left:0;padding-left:0}
+.ticker b{display:block;font:800 clamp(2.6rem,5vw,3.6rem)/1 var(--f-sport);color:#fff}
+.ticker span{font:600 .85rem/1.3 var(--f-sport);letter-spacing:.1em;text-transform:uppercase;color:#a9a9a9}
+@media (max-width:700px){.ticker .wrap{grid-template-columns:1fr 1fr}.ticker .wrap>div{padding-left:16px}.ticker .wrap>div:nth-child(odd){border-left:0;padding-left:0}}
+
+/* plan parkuru */
+.course{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center}
+.arena{background:var(--sand);border:1px solid var(--sand-line);padding:10px;min-width:0}
+.arena svg{display:block;width:100%;height:auto}
+.arena .track{fill:none;stroke:#8a7d66;stroke-width:1.6;stroke-dasharray:6 6}
+.arena .ob rect.p1{fill:var(--bordo)}.arena .ob rect.p2{fill:#fff}
+.arena .ob rect.std{fill:var(--black)}
+.arena .ob circle{fill:#fff;stroke:var(--black);stroke-width:1.5}
+.arena .ob text{font:800 17px var(--f-sport);fill:var(--black);text-anchor:middle;dominant-baseline:central}
+.arena .ob:hover circle,.arena .ob:focus circle{fill:var(--bordo);stroke:var(--bordo)}
+.arena .ob:hover text,.arena .ob:focus text{fill:#fff}
+.arena .start{font:700 13px var(--f-sport);fill:#6d6352;letter-spacing:.14em}
+.legend{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.legend a{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;text-decoration:none;padding:12px 4px;border-bottom:1px solid var(--line)}
+.legend a:hover{background:var(--alt)}
+.legend .n{font:800 1.6rem/1 var(--f-sport);color:var(--acc)}
+.legend b{display:block;font:600 1.35rem/1.15 var(--f-head)}
+.legend small{color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.course{grid-template-columns:1fr}}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.door{display:grid;grid-template-rows:auto 1fr;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line)}
+.door .img,.door .ph{aspect-ratio:3/2;height:auto}
+.door::after{display:none}
+.door .txt{padding:26px 28px;display:grid;gap:10px;align-content:start}
+.door .label{color:var(--acc)}
+.door h3{font-size:2.2rem}
+.door p{color:var(--muted)}
+.door ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 18px}
+.door li{font:700 .82rem/1 var(--f-sport);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.door li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--bordo);margin-right:8px;vertical-align:2px}
+.door:hover h3{color:var(--acc)}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+
+/* zdjęcia */
+.img{display:block;width:100%;height:100%;object-fit:cover;background:var(--alt)}
+.ph{display:grid;place-items:center;text-align:center;padding:16px;color:#7a746c;font-size:.8rem;background:repeating-linear-gradient(135deg,#e6e1d8 0 10px,#efebe4 10px 20px);width:100%;height:100%}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.gallery .cell{aspect-ratio:4/5;min-width:0}
+.gallery .cell.wide{grid-column:span 2;aspect-ratio:auto}
+@media (max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.split .pic{aspect-ratio:4/3;min-width:0}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* wyróżnienia */
+.badges{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.badges div{padding:26px 24px;display:grid;gap:8px;align-content:start;border-left:1px solid var(--line)}
+.badges div:first-child{border-left:0;padding-left:0}
+.badges h3{font-size:1.6rem}
+.badges .label{color:var(--acc)!important}
+.badges p{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.badges{grid-template-columns:1fr 1fr}.badges div:nth-child(3){border-left:0;padding-left:0}}
+@media (max-width:520px){.badges{grid-template-columns:1fr}.badges div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+
+/* kadra */
+.coaches{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.coach{display:grid;gap:0}
+.coach .pic{aspect-ratio:4/5}
+.coach div.t{padding:14px 0 0;display:grid;gap:6px;border-top:2px solid var(--bordo);margin-top:12px}
+.coach h3{font-size:1.7rem}
+.coach .label{color:var(--acc)}
+@media (max-width:860px){.coaches{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.coaches{grid-template-columns:1fr}}
+.tiers{display:flex;gap:0;flex-wrap:wrap;margin-bottom:0;border:1px solid var(--black);width:max-content;max-width:100%}
+.chip{all:unset;cursor:pointer;white-space:nowrap;padding:11px 16px;font:700 .9rem/1 var(--f-sport);letter-spacing:.12em;text-transform:uppercase;border-left:1px solid var(--black)}
+.tiers .chip:first-child,.comp-tabs .chip:first-child{border-left:0}
+.chip.on{background:var(--black);color:#fff}
+.roster{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));border-top:1px solid var(--line)}
+.rider{padding:14px 4px;display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;border-bottom:1px solid var(--line)}
+.rider b{font:600 1.3rem/1.15 var(--f-head)}
+.rider .tier{font:800 .74rem/1 var(--f-sport);letter-spacing:.14em;color:var(--acc)}
+.pips{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap;min-height:12px}
+.pip{width:12px;height:12px;border-radius:50%!important}
+.pip.g{background:var(--gold)}.pip.s{background:var(--silver)}.pip.b{background:var(--bronze)}
+.pip.t{border-radius:0!important;background:var(--bordo);transform:rotate(45deg) scale(.75)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:.88rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.also{margin-top:22px;font-size:.95rem;color:var(--muted)}
+
+/* sukcesy */
+.tally{display:grid;grid-template-columns:repeat(3,1fr);background:var(--black);color:#fff;margin-bottom:34px}
+.tally div{padding:24px 26px;display:grid;gap:6px;border-left:1px solid #2e2e2e}
+.tally div:first-child{border-left:0}
+.tally .label{color:#d0898c!important}
+.tally b{font:800 3.6rem/1 var(--f-sport)}
+.tally .muted{color:#b5b5b5}
+@media (max-width:700px){.tally{grid-template-columns:1fr}.tally div{border-left:0;border-top:1px solid #2e2e2e}}
+.comp-tabs{display:flex;overflow-x:auto;margin-bottom:26px;border:1px solid var(--black);scrollbar-width:thin}
+.comp{display:grid;grid-template-columns:280px 1fr;gap:40px}
+.comp-side{position:sticky;top:20px;align-self:start;background:var(--paper);color:var(--ink);border-top:3px solid var(--bordo);padding:18px 0;display:grid;gap:12px}
+.comp-side .label{color:var(--acc);opacity:1!important}
+.comp-side h3{font-size:2rem}
+.comp-side .medals{display:flex;gap:18px}
+.comp-side .medals span{display:inline-flex;align-items:center;gap:6px;font:800 2rem/1 var(--f-sport)}
+.years{display:grid}
+.yr{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.yr>b{font:800 1.7rem/1.1 var(--f-sport);color:var(--acc)}
+.yr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.yr li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.yr li .pips{grid-column:auto;min-height:0;flex:0 0 auto;transform:translateY(1px)}
+.yr li em{font-style:normal;color:var(--muted)}
+@media (max-width:860px){.comp{grid-template-columns:1fr}.comp-side{position:static}}
+
+/* hall of fame */
+.hof{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 36px}
+.award{display:grid;gap:12px;align-content:start;border-top:2px solid var(--bordo);padding-top:18px}
+.award h3{font-size:2rem}
+.award .label{color:var(--acc)!important}
+.award dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+.award dt{font:800 .95rem/1.5 var(--f-sport);letter-spacing:.06em;color:var(--acc)}
+.award dd{margin:0}
+@media (max-width:760px){.hof{grid-template-columns:1fr}}
+
+/* kalendarz */
+.cal-year{display:grid;margin-bottom:34px;border-top:1px solid var(--black)}
+.ev{display:grid;grid-template-columns:170px 1fr auto;gap:18px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}
+.ev .d{font:800 1.5rem/1 var(--f-sport);letter-spacing:.02em}
+.ev .kind{font:800 .74rem/1 var(--f-sport);letter-spacing:.14em;text-transform:uppercase;padding:6px 9px;white-space:nowrap}
+.k-zaw{background:var(--bordo);color:#fff}.k-szk{background:var(--black);color:#fff}.k-zgr{border:1px solid var(--black);color:var(--black)}.k-egz{border:1px solid var(--bordo);color:var(--acc)}
+@media (max-width:600px){.ev{grid-template-columns:1fr auto;gap:6px 12px}.ev .d{grid-column:1/-1}}
+details.past{padding-top:6px}
+details.past summary{cursor:pointer;font:700 1rem/1 var(--f-sport);letter-spacing:.12em;text-transform:uppercase;padding:14px 0}
+
+/* media */
+.press{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;border-top:1px solid var(--black)}
+.press li{padding:20px 0;display:grid;gap:8px;align-content:start;border-bottom:1px solid var(--line)}
+.press .label{color:var(--acc)!important}
+.press a{font:600 1.45rem/1.2 var(--f-head);text-decoration:none}
+.press a:hover{color:var(--acc)}
+.press .src{font-size:.88rem;color:var(--muted)}
+@media (max-width:760px){.press{grid-template-columns:1fr}}
+
+/* szkółka */
+.offer{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.offer article{padding:26px 26px 28px 0;display:grid;gap:10px;align-content:start;border-bottom:1px solid var(--line)}
+.offer article:nth-child(3n+2),.offer article:nth-child(3n){padding-left:26px;border-left:1px solid var(--line)}
+.offer h3{font-size:1.65rem}
+.offer p{color:var(--muted);font-size:.98rem}
+@media (max-width:860px){.offer{grid-template-columns:1fr}.offer article,.offer article:nth-child(3n+2),.offer article:nth-child(3n){padding-left:0;border-left:0}}
+.callout{background:var(--black);color:#fff;padding:28px 30px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.callout .label{color:#bdbdbd;opacity:1!important}
+.callout .ph-num{font:800 clamp(2rem,4.6vw,3rem)/1 var(--f-sport);letter-spacing:.02em;user-select:all;margin-top:8px}
+.callout .btn.fill{background:var(--bordo)}
+@media (max-width:640px){.callout{grid-template-columns:1fr}}
+.rules{counter-reset:r;display:grid;list-style:none;margin:0;padding:0;border-top:1px solid var(--black)}
+.rules li{counter-increment:r;display:grid;grid-template-columns:56px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rules li::before{content:counter(r);font:800 1.5rem/1.1 var(--f-sport);color:var(--acc)}
+.rule-groups{display:grid;gap:44px;max-width:860px}
+.rule-groups h3{font-size:2rem;margin-bottom:12px}
+
+/* zawody */
+.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));border-top:1px solid var(--black)}
+.cls{padding:20px 20px 22px 0;display:grid;gap:6px;border-bottom:1px solid var(--line)}
+.cls .h{font:800 2.4rem/1 var(--f-sport);color:var(--ink)}
+.cls .label{color:var(--acc)!important}
+.cls .bar{height:7px;background:repeating-linear-gradient(90deg,var(--bordo) 0 16px,#fff 16px 32px);border:1px solid var(--black);margin-top:6px}
+.fees{display:grid;grid-template-columns:repeat(4,1fr);background:var(--black);color:#fff}
+.fee{padding:24px 22px;display:grid;gap:8px;border-left:1px solid #2e2e2e;background:transparent;color:#fff;border-top:0;border-right:0;border-bottom:0}
+.fee:first-child{border-left:0}
+.fee b{font:800 2.6rem/1 var(--f-sport);color:#fff}
+.fee.alt{background:var(--bordo);color:#fff;border:0}
+.fee.alt b{color:#fff}.fee.alt .muted{color:#f3d7d8}
+@media (max-width:860px){.fees{grid-template-columns:1fr 1fr}}
+.past-ev{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));border-top:1px solid var(--black)}
+.past-ev li{padding:14px 16px 14px 0;border-bottom:1px solid var(--line);background:transparent;border-left:0}
+.past-ev b{font:600 1.25rem/1.2 var(--f-head)}
+.past-ev span{display:block;font:700 .85rem/1.4 var(--f-sport);letter-spacing:.1em;color:var(--acc)}
+
+/* tabele */
+.tbl-wrap{overflow-x:auto;border-top:1px solid var(--black)}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th,td{padding:12px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{font:800 .8rem/1 var(--f-sport);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+td+td,th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* kontakt i stopka */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--black)}
+.cc{padding:26px 26px 26px 0;display:grid;gap:10px;align-content:start;border-bottom:1px solid var(--line)}
+.cc+.cc{padding-left:26px;border-left:1px solid var(--line)}
+.cc .label{color:var(--acc)!important}
+.cc .big{font:800 2.2rem/1 var(--f-sport);letter-spacing:.02em;user-select:all}
+.cc p{color:var(--muted);font-size:.95rem}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}.cc+.cc{padding-left:0;border-left:0}}
+.foot{background:var(--black);color:#e9e9e9}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:28px;padding-block:48px}
+.foot svg{width:210px;height:auto;fill:var(--krem)}
+.foot h4{margin:0 0 12px;color:#9b9b9b}
+.foot a{display:block;text-decoration:none;padding:4px 0;color:#e9e9e9}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot .copy{grid-column:1/-1;border-top:1px solid #2e2e2e;padding-top:18px;font-size:.85rem;color:#9b9b9b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){.foot .wrap{grid-template-columns:1fr 1fr}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ajd-logo" viewBox="0 0 1043 581"><path fill-rule="evenodd" d="__LOGO__"/></symbol>
+<symbol id="ajd-horse" viewBox="200 60 680 300"><path fill-rule="evenodd" d="__LOGO__"/></symbol></svg>
+
+<div class="note"><div class="wrap">Wersja robocza nowej strony. Treści i zdjęcia pochodzą z obecnej ajd.org.pl. W tym podglądzie zdjęcia mogą się nie wczytać i wtedy widać ramki.</div></div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#start" aria-label="Akademia Jeździecka Dawidy, strona główna"><svg viewBox="0 0 1043 581" aria-hidden="true"><use href="#ajd-logo"/></svg></a>
+    <nav class="menu" id="menu" aria-label="Menu główne"></nav>
+    <a class="cta" href="#kontakt">Zapisz się na jazdę</a>
+    <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile" id="mobile"><div class="wrap" id="mobileInner"></div></div>
+</header>
+
+<main id="app"></main>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<script>
+const P='https://lh7-us.googleusercontent.com/sitesv-images-rt/';
+const IMG={
+ hero:'APXyLQef3N3Ti1m4pdv_LMNHz8ixdPa5iLNPwi7QPx87tXtKynHGtEIWCm7HuNv8_vdfz1vbjX4Qgs2DTiYI1DRTWSQ8xN6Wc81xT6_iiIYvtCdbVsT0JFk_ekgxo5UM24GfM4rXVTwH2Vo33qg7Rsak-h7QJSCHmoRXnYmDW0C3e8ZMaML1vbve4wHzHFCCHp_64YgP28RIw0YIQK51-BZH3zCeNNCRDSO85hvrX2LkySY=w1280',
+ home:['APXyLQezlJ_7PzNCMh0BdHE18Y30Ua-qXnRyPQRvg_ziSGsXSLcZSJQd914jG8e8FRypXS8re7C-lsyTS8PIAmyKuB0HWZrLi4yagNGFAGtuGlwJQBQooSbW5a1-Z0poaJa9Q_hQYp49uzwNcwSz4aWKHGPRuuFDzdME8qRxtMWzDa8pG1K-wbNM3Q_-IjWXm4Swkp18mF6JkNbULB3kc6fFQLMC4Urqb3P9L-hTrv_XsD8=w1280',
+  'APXyLQen9CEgeiXO0iR7IAJGuyVrkVT6j6TSuku_53YLt1mnpj2w_lvR7fH-TMkWVW6qfQQ7evTMqgFk3l11V9-CIoEKDGGErYKJ3u3nxZlrdy5a4kUGHfDzWt3GVAqXavBiSO_NWcoWA_wxRr8EPIf4F-Mm8kElBKloKw8nwj7KJX0cJrU39ckEb7wwDMxwZ6QVn4jXUbaCp9qWyYMqlaMjEtGz-CJnG6ra39_LZlVV=w1280',
+  'APXyLQfpFQJBpVDGVa-dBA9i9y6ONP46B3jvHnLAOjwEJYN_B4fydQPb0ErdR5Jq6KwLUEfb5H4c4JN-xmhqBgLSIJ222IhnlfT8b8YQbfgyiT-h5pmW2RPCo7NNt26nhnvA5mo6iL03P0ZMFssqt1PhvuDpI1jtG6J69n8FC-RAdREh9vXhm1-oM78lq_hSAQmMSNxW74Va6hxOh0k7k0VMPZHlBc2A_JZjHoNomB-zT4Y=w1280',
+  'APXyLQcXq4vT2cLoFNMcajFYf6K8jbdURi9Xi61JBp28fPIC2AkzjXHFLyXpaRqreEr76bSv1gci3kt9lPRlOhpuhq4HPGZaDnRnlR2Q1u6IbXVyT7jWcKwDeFLtVU_OHmLvwOx6dIUJ_vL1C6Y_QE27RBL4QFaeWAnRV7EaMNCui5eG5kQQTNDjE5SacpQzJD8=w1280'],
+ staff:['APXyLQdV4wzIjkkDJLV7mS50fMMOKznVDVN9Iav5DR3HACfuZYL9FZf1CMyOlia54vW8zYXvbB-vCEzJKYN997Wmh4hqHzRLD-JVIRe0w_W8sjfJUme4Cerkn9QTcs4BQqQ_V8TtNw1NW0VQP-48wMaju2mS4KQAaqFbKEwmZn5MzUkm4HerWFRLWT4Vo29W0Qy7aPpQurGJC8rKoN5OzD2Rv9xu6dt46-ryHts_QYqZZe0=w1280',
+  'APXyLQfkK0ci-H2RSFhYad-tAhW2IfLdcuw6PRkD9oeGTTG0_O66KnG4v02QXpB6-3SXfhXJ7IRjnGdKltYRv6FMf-4jk-yNoPAISwZfgR4dzoVcNJ3u2HdcpQLBygfuyShi9gVtynzXIKntrhB1nKHUzUf27Em0ShpR21NjH6gRNS9HUE72B3qiAzLSbFJgaGqrl4Q2clVBhxRoWKUUfYssCmo82PaL_Z34ismX9Kq8zM=w1280'],
+ coaches:{
+  'Michał Siejek':'APXyLQcjv7oEKqA5-HN5K-Y6eRHyHbfJkIFgGiyTGIr7J9t4ZmPBBUGoIvmEszwkkcv1ijlwDhhJJFxCPCn3S7WUZyd7vZYkN44m3toOl4E8tLEbl8pjkx7WkniTWBXdA8aIbLlybUmkohRom6Igm9gStEeAewZK2f6ciacQHNjniEcDIqx6TNIz74VW6rPYULfDqN9ukEUFM59Sel8C-W_YcvuEfYF5So_BlXVcecdS=w1280',
+  'Ewa Mordzelewska':'APXyLQexTkWSMiHy-phBzRwWq7Qxzkl-P9Njle8OlXSuRq9KkvT-4WIzCVv15PcO7D9q2e6kggeAIgwoR5cXA6nX0bLr8u90tdzz4sxAdsWBiCeeUZ6SU0X2yNLp8K8z2XY0MxtXWT_fDhWVa8oa_B73hkY16jNKnlIa1rwXMth0Ld2ToN7XOpO32TXEgWb6FLQ=w1280',
+  'Joanna Rutkowska-Grzeszczuk':'APXyLQe7yk5MjccqatiK7G_X9eVqFuWw9eyturwpgRG_3kcdhdTPFJtEUP3ZdrHOVvEQd82mJttm4ga8us3otiY07W5QHT7YwIHFeKxx8F_rNtuO_yzaWj8M0i2Ur_1iZbsqBcNhzeKoELeAw7hv3Rnoba4SDQLhLq7tNl-Sc0QYX6bLpOKLbA0Egvwid7RO4XCYqnfLx34wjnHnBEdGoaRbGDq0mkJuuHXwEZE6pA=w1280',
+  'Anna Zamrowska':'APXyLQe9XFCCoMu5qj_ZEorjy-eSQtNNVwNv5Gsbn7sAha0K0mXYd5JNH9uOitmQVa7oBXV2yac5OfBlfrKb5bQ86OveIIhKOaNSZiVbZIl-S_5fRUI0Vm1oo6pUVP-2IpvfeBYxNti8uNSMwDIjZeK6RhKeSfyUsO7-5LyxQD5ewv--SWFlBgtN0uKvtggXyns=w1280',
+  'Damian Dębski':'APXyLQehPK8cXPoG8jhKLvqEmVpkTGt0M1BLesERr5pIIqf6cMRcNC037ml_vd_Y7NjZTbkda3Fhdv3pLsCl-8iNY1s9LFz33Zmxet1_lHPQVu86A0ncC8P2wdX1vyp4nnobxAjOZwwvxjQuIoROx-Fh2s61q67xG2m1i7dlHgAmo1Ji3SNHXbteVcsIkQcWoOwT7FdwX6XI0GWT8_8cVOKdIFA8ATksM5onszbgBh6oIPM=w1280'},
+ riders:['APXyLQeNkJRq3yfDvN4WhZnkg5wQxV9q9ioN_fCbtymI98TBCs7TgbW_L-vAePPyT1euI7tthzhJjG68maL_1rQV0EPwGRW6zKLKzKrVSc-6u0qAwhexvj1X3WSq8sO_X4DAvZKCrjMFqY-pCmRsqYCsVveVcFetiW_GH9F3Gngh3xFbwE3upDYsHAncB4dknfA3MleVK6FUXZTT0Df9CvlOSHH2dqd3TxEM57jNeo3R8tc=w1280',
+  'APXyLQfyWriuly70Vty1ujjULqQWnQy3Tl7BlufEOYjwEV9oH5JZWieqmSzTJUN9s220v3nwfDCPKRz1Faky84iFSNRmetK-DbHbxg02enc1ovUSv3TnQiVymodYrjBTsxGB5YU_HBuPOIqAO69C8NSCbM-m8d2L2rTPzaqGzMgHUCJPt8pIq8I0hGktVx1Ti0sTlm-EkE6Fq0S8vjCRaBSrxetoO9kXQxI_GGVcNhRS1K4=w1280',
+  'APXyLQfClGKhg9eSDPSU3TuV-Xoia6P-q9lRDd5D2dvzaNVutXuxy9Gnt1YhlRdcXG8eoB1NBcN32hcLdgabHuxGqM6-15uTI3pbvf2bAIhHP-wHLDCwWcyrVK-kJNjEh1zh_oWK3x3_gFIuX3JmXjqskL0aq-W2HueeyMb71fvq581Ls4kJv-gdPJHkKN_vtuAfZT8dViWS0he09OD4sAsVmAqXtm9CIUlM8WlWxzP0jc0=w1280',
+  'APXyLQd2HV1sfiQtIpJAotz1yoxHvwZhtrVgAGiUd8eTwff5OsneLt6sBAAhOlJeQYPytYZJ79nks9hNgrq0COECKM_myGEzPcklFHti7c23wbirQp46kylHp6mgfYn4yNwzs6VsyooIRPORqwm2v18gi2ztSZ40FBwvionhI6qfe1QUaVyKSS7L0vxdX9fSWqB2OGKITRDSXE09KcAk187EogdkRll4RHVe3D4-6sa-6p0=w1280',
+  'APXyLQcXtWdsobr2Oh3M0pz0qKPnBvk_CjBwOWqjDloY0XLs6qLojdsInnOab3akq0aQwIGs5_z6eOUUMzTRcouFsJQEAh7u0ImKCaj8ePGI50yjserBTRfKHCsZGOBB44FOnTNj7WrNTIkfx2mL5YwRR23XDvnn4Ixrkit5D40qlW5M2eHh2rRHM0yP3tnd7rxG6o01dCVLFM2g6XkR_3ljHoK1WDhiOi8yrIhTwZTEClA=w1280',
+  'APXyLQfuna65T8pcFUWAasvAosnTt50c1ssd138u7fl0p4ls0RAx4h6Ja1xgmp1asNDRCv7Br10kPHaVZiHst1IEKY9gBS9WZlSk4NUFQNQrYNlRLGDe3xGHmBO5zLmqGgHw6TMc9dDeSB_R0mXkWS3PJ5IJjbtSkks1R2BMgnvcwjzBCp4ghCjh2FT4GIhszajBM4AZ_E5n23_sbgmVtgQ35EkgFmACMCTFG1luSdLQ6L4=w1280',
+  'APXyLQc8d33pxirPdepkGJwpjpsCEWEW-rld7dgZA9tBg7hrPODPrIqwFfpNt8gCl1xEaC1Pw8zqzWlNj7Cj2T-LmWuEnO3v-cRdN0cHaIcCZS8oXRMOeBLc6j6rjg5WVHyNAmD75tNlZd2-T33_i7FFlz3lKYWOEhe8j_bwZ8Hs09RGPwEw_TMdMRu54a5LbUT4tMhomVq_LPrRMwUWaFpBCm2CSKeDkcNczECgTONzU-U=w1280',
+  'APXyLQcjdpyuEhGv07rPStn0Z79mQXTxpxfeOD0n-gzwdNDFfFHPYtRqFxy28z8fkk6zvuVLbgCh7rIQ6AEep9QNg6imEUdPH0FHtVZwyDlcQ9Ddoid_JkCzT0F2ZC21LpEi1I1NW6ynTmk3LpTma8KXiZ9HNUsfTUPEiwPnZ_cg1kuqduCYAjweBtwrnjFyMrG2J-c-1Hto0M3OTi5ICKxR3Ks8qW7yGRdRkI29gUUboBw=w1280'],
+ kucania:['APXyLQfgy9lOgdW2Xnd8WadQbrqXgghWqTaxxbnpZeQo1sU_LRgGeTqlXo722-Wc-W3eVHxUAfivEn3NM8bGwOtWnN7R-sO6GLRVbMP9wsUcMoQloqhYT5mVoc9f7X6FZ_Sk8G4rQAELUdcrWylTAJYXazS7etM8v_Y1UnHH_cZL89Hp-kwccvyyU7uh2ik3GFxwnIKQMEWB3A2cS-Z_luYjIkwBNmUI_QlkqHYwL351=w1280',
+  'APXyLQeUmaezbGgXt8fG0RDKjNaWGmj8cjBWke70CD1mBHzSdJTHOshYXY4D_8KDJ78FdXNVZY_P-Yp7Afmw61mgAY7SbMvNdaS29Lnxd6IxCJ6UEgfaZ4yaQvR3OKH-u6KG60QiMXEk2pMYJ0gLyUjgCL4zrVojwLBAFmARJp4J6dG-8Q95NfEE-Hu-Wyujm_HWkPtAb3ZIu9ecWPoF7A2jHUjGmTr3u1UX-0xpC975g5w=w1280',
+  'APXyLQd8oHpHSrhS0A4zI5DicC4xEmHYB3-QPIw7gl0Skjwn8_IE9R_VsDvh8CBidem11RvjBcUsMK5LdWZRK5M82TxT0td9m997LLdMvu8zbATxLst9bSFzlE7L1rCIXm43VYvrcckon19piMMRYrD9V13aQy6sGNL_g0MbD-jhnM3s9gIMfAhk4Qh2QyrbtV_dMT9_0392KQPVWTfwfgDhIspbtMiaNP_7_bu-Qg_VtFY=w1280',
+  'APXyLQe-XY098tsg5m5RutrsUD9Apmi8J0sOTeAzxnHPDDVUrtM_P99LJWGsKGyEUvtd3LgdRWZpT53gYya4MPiKwTEkrSuTb_c9gXmRaAS7ntHEo4uqU377-gaTGaptIuiobQc-nUr39BtYRf3rB5iLVcdidXxX8Fn4mox_W5UyEk1GD669MdFdmM64TtQaG78FdsYA8JAqUaUs5JQg3xfM32Wf_tArwp_Xl2DQlZp6uzs=w1280',
+  'APXyLQef19MJ8VrZgjOABn6NqUmrqpTkm8awGOB6WQGYDd0oEBkWSqz8fIhrXp2CQ2X200EVhXrIPnyWHhRSVt2CPZOqV7IZEQVwnqJIFL-i2VBZdYy9sSSxj5VUd3xRCXC8auW2hAQIWXATgpXALXgb4pqdsvLeb2gamT2KiWqf-bk6HjcL-NP2pESs4-Rxtd92lWfDxpdXqLA7L9-ghvqC-6q5qH6rgl8OUOSk1naD=w1280',
+  'APXyLQcu1jQWltr6lniDygAvuJhKpG3HuenlNwfrzh9pMt39Kv0xKB3CExtrp5e6xLTuWFUCn_kO_gHIes2jwhfXGYt9ATW-_I6KshqmFsClotX7dTuDyk9G-vPjtHT3-j05j2h48QaD4jEjdYKPL6sa-kIUCSdVhyJSMyBKUx0vEfoNOxaBUz3g_ZmJ6F06wBpvFyzw6t64YHc7qF2FS8lqjJRtliwfVyJkPMy48TOwgbo=w1280',
+  'APXyLQf6RqfPDzrCvuUJvy7Lp-CdkqMqJ1iCGbW7vN8CwGVClk5uUcmHsCD1vakbkNO5genHO3ACBTN1OGTKU66_b3i5eSrqwOHDo3-O9vipphQGkZD9VlZ5unKYcaR6YiAGpatG_bu_b8XXGGtxvEZTjMLLm1iGcoXhUbs7RFw_9svrglna7uCpvM6dBs8D6bDmf5693oCmTcnC3kGLwhLvUScz4fNQBsXh1REihoUb7qI=w1280',
+  'APXyLQc7eoXZItMMdDBkaRWN5Rd1lT8q-uS1U4T1P6LmrGLcK-gFT7IMbhUjJEHVmMPABuPlcAJeSR3H2PkU9Xm7b0qZ7kO_gj31-J2bitzjX4YuQ3rnEr6mgT4rP_g2YpxBzQlZUQsBrc5bzCjeuvUbj0hcDrjmcAm4djHImX-zbYEwbUnOp76txENWTxQPGgyns50MA6kPFfsoV19mVDT3fZhkYjVVku3dyyqzeJ0J=w1280'],
+ zawody:'APXyLQdm8mXSvZW3h1--CceaLDL_3_KQFQEDgfzsM--T1MCQKHQOvpoUgJJ5mpMASEAm2yrexXkoKQee_FEM3OcjO3LvvmWyeLN_jqivt-d3l-LzHH7Sv1Vci_CbJrbBfib-JiLlLHmx5REEpT7maYcLdT2f13dE9PMFHLzv2dBb44DOW5U8IHrhzqrIm67rNc56EFrWLZDwAQMCEvzu68vJedbFyYLq5CBFi8_pEu8aAf0=w1280',
+ burger:['APXyLQdC6pgNgSzj3Ln9hZauvGgFTCATxkfuxo1_kORgdcNsPg31QDJjSnN6_nDI-j9IzfdrP8mjqls2Z8V9axQKm2HawdTPCMj__GmaBD_aN7ek-PXzrhW9E4380wtc4RMrqnvF06CGA9nfwPlUIq9O9SOU9Z6NBwhwKJEaM-z99iI8DNJ7ja76U6ZL5kMxLws=w1280',
+  'APXyLQcfAVSvo1w_ng08zfu4bSQjZwpJyYY5KdNtaK6MX4cFT3Ty3JisOKGoyzT6UDopQB_CwMQF03_EJ5s-H7ogKhp9xZh-_6oNjutzps2Ok2FD7d1j77nPHGVeAzERzPADMobI4Jx8TDTOib1nBDsWCPtTj-j6LoeAK_zzVkJOYVQAe53ST8vlZltg6vUQI3luQg35Vo3mAP6qEqaKbP3dmchhwA--TEa9UhrABQt_D_g=w1280',
+  'APXyLQf2mNDg6kn5Vf5fVEvEqdiHURWD4oJyI4CT2cjp4UqKfHVoZ_KSTRO2s5damM4gM5kLeJwvpTgkADRlvDwiJxqzRd3MNhUwYihsd9iX-FLyLP2lUPgPloMxgVy9njJZjtpsYArbpxSTgRWPqG5vEfNpEy8ZuPMaZ4IKvNh3Px4gLvSXmkKO7D8NjZLX1lHYJSMnljbevYICnXSMEvRZ9NbXKgtUZMBUspCstEzZ4YY=w1280'],
+ pralnia:'APXyLQee982PWa3zJT7xXD9g_KdNrtF9yl2JebI4zHGgT5oM7USIxJR9n-WAam8HD7HvTDK8iLS6_BDsTkFHS06ddw9DRer9woz76BUj0x5cEzDi25-tSOQEIeqW7laz32G_xwSqzZ4rSe9LKzhpz8ANGGJWDjJwB0j8GOCqONQGJ-V9KR4elztVWoEp-QtdeEIFPYQDbu_LeO808mM-4fbdmqjRZmjBlg82O72ubzugmN0=w1280',
+ kalendarz:['APXyLQf4HbOtqfFXF5uqklwq1xlldlRwZ0DbUkdwBmfrVivfBnq9v-sF_C6ghXAvB3YCPui4XfYAR1eGTitIQRlVucy2QSACYZVH9YTaixJvFwGteRW8bw6mdaHmvkm6MPTo4JmyiVbIsITZcF78yvCihM06G5bNRtYDQmALEzjnk8_NPn8ADw1YD_Ov_EyhbitHHX5uXs0iXeKpKuUsI82fNToB7MjKC_PwriMKpuvM4Ig=w1280',
+  'APXyLQdxj7cMNm9JYkXH4KP3WYai3AVWcGKmbZna6ZW7DpwuFHlj6diQtvTopsUkatRhiVVSaFUKy_BLRJ33WezTaBoCqfpZk0zHUW5iJMuEEQn-8Z8RC56hxc7TuCbCqk1ZcWseMIyhalOTxon2AtEFSKM1CpgKjWHBetAKWCfVHawguD8zpfQCSnc7X4ewdHzQZGigz4HU8XAprw-OevnMScw8nyLu05qc8XO8Ff4Rokg=w1280',
+  'APXyLQcdmTa9DshEsDhseGuWZCvQ7ohYUkdjGrBqvGc1ny0D7jo8VBH_TZ3y7q852zbsrIpaDpxh92bWZjyMrUrL6ZLhvHUzeKILeftFmQ49yQo_gnYYnjwSp6wSId0wRxEKV4C1Vnt7AZLGoJ9D8LO6tVv2SYafkA2kXsrefTEzoa2HAtv2o7IJiyKjnwNbOH20y51TSDIHtz9-T_ytzQCJYvWWNA3jMK8sCn37gsD7lTU=w1280',
+  'APXyLQcRiel6-naG_c4AXRXxSX8i9iBIJh6mpABrUf53AikvFq0xBpGBBi7AqY9XDlCaka04FFBmo_DeiqPb4K9ktPEl4LP73O3NoxvseFbfMtnLOM4xvLyksCuSwcFwxpqMHolFMOTi86dG5HjzoXpyNcsEkCBG4AlGpBqLCpVO7I_PhfmSEuKhk99YXC8QVYr1bySwYve0pthCO7X-6kOEySmLkNWGlUWw359c0aVgR-Q=w1280'],
+ hof:{
+  'best-2425':'APXyLQccCCAX1ouuom9QEDonxeufT4JVBMDjW_jTrhFm0bdcnF-o-v6UH806OBA0pv0FyU84ZY7DtH6KbYj92EGE4qLHeLlDEISaUQzVL6uDSJQkcaUx4XZo_6jzXO3xLTcxqgSOpqI9LnMyn93c2frcOF7ai01iq5R7_GJFBxmigunsFvCkiNcMkO2Nmr88lSU=w1280',
+  'vigor-2425':'APXyLQeq2jYZ1sbdEtuf4XL6QQ5C38lGvMvVQ61t3_caNKQM6AXmF5IDWUVDkPKyVetJtlrezD_-0r7fyPgqHP7KPi7S5qadsbsy4wEJAaD32tEkMtEiZTIHpebmfchK5-uK4RjT21o3FlmPxmK0ukmw_ZpOuTcFzzhDagxdCT3lVZsPAO9IgLBcpKX2w8Q5TAg=w1280',
+  'prec-2425':'APXyLQeBHGiHlLxNeguBZIBvRxWrdZAN_x2IboM7KhRa6CzxnnYLylW3dFkoL3MTRZQBGdJpPaREumAmqbw4CuYGLtTvQUX5lnpavn4j0TUhuJ_PN-2rub9JccTxWHT0WaCITjIUYyjwu1qMkBPsPInHlECON7DQdWwMNF6HA_aqZfc377vdYpzBRdo2jCT0=w1280',
+  'horse-2425':'APXyLQdN_2jdM7i0291TEHEIKV3bOhAX2qQe_VlwwY7BBU0u57qoNeaij2-a1ZoM3w5be51G4B5Zx2f5wgh9-tsSOwDcI1ikKYIYWrCcZi1JWSO7uy7Ae-axtgZiXBcfFvq8PclqNVKRSZT37ZVf_DgTbaBtzyHvda-4-xZGCQGSVElfSdJCTPltFTfDDYsWoRZFbImfn4KdTR4Rs-Fmt-dI9G5VpqgS5fr9FkwLwqcO=w1280'},
+ media:'APXyLQfi2KIHT4aX7HJNz1607ZRYgkpPDjRv36H76Dsyw32WFuIM5oLlv1HG-i48Q0AjFLP7ErHjUc6461fpPaTM7HVG8QpfkjN5lJ6fZYOJisNSkABhdtxe2OlUytrY3sMChoJfb9Nodnt5rqOBTk79xvB5qzuRi2mqeYzQ1RTdP6nClfPRxY6H-8j5b-OondWwZb_tJS6_KhP81SJKbfFCrw9bibuc0By8ILTtTXQl=w1280'
+};
+const img=(id,alt,cls='')=>`<img class="img ${cls}" src="${P+id}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;ph&quot;>Zdjęcie z obecnej strony<br>${alt.replace(/'/g,'')}</div>'">`;
+
+/* ---------- nawigacja ---------- */
+const NAV=[
+ {t:'Klub AJD',k:'klub',items:[['klub','O klubie','Sport jeździecki w każdym wieku'],['kadra','Kadra 2025/26','Trenerzy i zawodnicy'],['sukcesy','Największe sukcesy','Medale od 2015 roku'],['hall-of-fame','Hall of fame','Nagrody klubowe od 2022/23'],['kalendarz','Kalendarz AJD','Zawody, szkolenia, zgrupowania'],['media','AJD w mediach','Prasa, portale, telewizja']]},
+ {t:'Szkółka',k:'szkolka',items:[['szkolka','Akademia Kucania','Jazdy, półkolonie, urodziny'],['regulamin','Regulamin jazd konnych','Zapisy, karnety, odwołania'],['english','In English','Riding school and leisure']]},
+ {t:'Zawody klubowe',k:'zawody',href:'zawody'},
+ {t:'Ośrodek',k:'osrodek',items:[['osrodek','Ośrodek i dojazd','Hale, plac, stajnie'],['burger','Parkour Burger','Jedzenie na miejscu i catering'],['pralnia','Prrr…alnia','Pralnia sprzętu jeździeckiego']]},
+ {t:'Kontakt',k:'kontakt',href:'kontakt'}
+];
+const SECTION={klub:'klub',kadra:'klub',sukcesy:'klub','hall-of-fame':'klub',kalendarz:'klub',media:'klub',szkolka:'szkolka',regulamin:'szkolka',english:'szkolka',zawody:'zawody',osrodek:'osrodek',burger:'osrodek',pralnia:'osrodek',kontakt:'kontakt'};
+function buildNav(){
+  document.getElementById('menu').innerHTML=NAV.map(g=>g.href?`<a href="#${g.href}" data-k="${g.k}">${g.t}</a>`:
+   `<div class="grp" data-k="${g.k}"><button aria-expanded="false">${g.t}</button><div class="drop">${g.items.map(i=>`<a href="#${i[0]}"><span>${i[1]}</span><small>${i[2]}</small></a>`).join('')}</div></div>`).join('');
+  document.getElementById('mobileInner').innerHTML=NAV.map(g=>`<div><h4 class="label">${g.t}</h4>${(g.items||[[g.href,g.t]]).map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')}</div>`).join('');
+  document.querySelectorAll('.grp>button').forEach(b=>b.addEventListener('click',e=>{
+    const g=b.parentElement,open=!g.classList.contains('open');
+    document.querySelectorAll('.grp').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
+    if(open){g.classList.add('open');b.setAttribute('aria-expanded','true')}
+    e.stopPropagation();
+  }));
+  document.addEventListener('click',()=>document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open')));
+  const bg=document.getElementById('burger'),mob=document.getElementById('mobile');
+  bg.addEventListener('click',()=>{const o=mob.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+  document.getElementById('foot').innerHTML=`<div><svg viewBox="0 0 1043 581" aria-label="Akademia Jeździecka Dawidy" role="img"><use href="#ajd-logo"/></svg><p style="margin-top:14px;opacity:.8">Warszawska 32, 05-090 Dawidy</p></div>`+
+   NAV.filter(g=>g.items).map(g=>`<div><h4 class="label">${g.t}</h4>${g.items.map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')}${g.k==='osrodek'?'<a href="#zawody">Zawody klubowe</a><a href="#kontakt">Kontakt</a>':''}</div>`).join('')+
+   `<div class="copy"><span>© 2026 Akademia Jeździecka Dawidy. Wszelkie prawa zastrzeżone.</span><span><a style="display:inline" href="https://www.instagram.com/ajd__official/" target="_blank" rel="noopener">Instagram</a> · <a style="display:inline" href="https://www.facebook.com/profile.php?id=100094497142490" target="_blank" rel="noopener">Facebook</a></span></div>`;
+}
+
+/* ---------- dane ---------- */
+const pips=s=>`<span class="pips">${[...s].map(c=>`<i class="pip ${c}" title="${{g:'złoto',s:'srebro',b:'brąz',t:'inne ważne osiągnięcie'}[c]}"></i>`).join('')}</span>`;
+const COACHES=[['Michał Siejek','Trener główny'],['Ewa Mordzelewska','Trenerka wspierająca'],['Joanna Rutkowska-Grzeszczuk','Trenerka wspierająca'],['Anna Zamrowska','Trenerka wspierająca'],['Damian Dębski','Trener wspierający'],['Anna Sobańska','Trenerka wspierająca']];
+const RIDERS={
+ PRO:[['Michał Siejek','bt'],['Karolina Szaniawska','gggsssst'],['Julia Niedzielska','t']],
+ CHAMPION:[['Zofia Ciszek','ggsbbbt'],['Zuzanna Kaleta','gt'],['Aleksandra Czarnecka','ggsggbbt'],['Karolina Zielińska','ggssgb'],['Zuzanna Sasin','ggggsbtt']],
+ WINNER:[['Michalina Lewandowska','ggt'],['Lena Dziedzic','s'],['Nicole Koczut-Kaczmarek','b'],['Laura Kaszko','b']],
+ RIDER:['Aleksandra Półgrabska','Julia Korszeń','Barbara Jędrusik','Natalia Słomka','Nadia Budzik','Matylda Więcek','Barbara Klotz','Pola Danieluk','Joanna Szubert','Pola Dziedzic','Magdalena Skowronek','Karolina Zjawińska','Maria Borucińska','Danuta Grabowska','Zuzanna Grabowska','Julia Łągiewka','Sonia Michalczyk','Anka Kaim'].map(n=>[n,''])
+};
+const ALSO='Antonina Budzyńska, Matylda Domaszewicz, Julia Jopowicz, Zuzanna Kiełbus, Laura Kaszko, Laura Kołodziejczyk, Zuzanna Leontiou, Wiktoria Matusiak, Zofia Molczyk, Liza Piskun, Emilia Skoczeń, Zuzanna Szczypta, Maja Szymańska, Aleksandra Zaroń, Aleksandra Tarczyńska, Julia Jastrzębska, Alicja Wróblewska';
+const COMP=[
+ {k:'mp',t:'Mistrzostwa Polski',tot:'7 5 4',y:[['2026',[['g','Karolina Zielińska','Bonny EL']]],['2025',[['gg','Aleksandra Czarnecka','Jagienka'],['s','Karolina Zielińska','Bonny EL']]],['2024',[['s','Karolina Zielińska','Bonny EL']]],['2023',[['gs','Julian Laskowski','Playboy Global Explosion']]],['2022',[['g','Zuzanna Kaleta','Zucchero A Velo'],['gs','Gabriela Lewandowska','Junior'],['b','Nikola Miłoszewska','Grad'],['b','Karolina Wernerowicz','Creme de la Bequem']]],['2021',[['g','Zofia Ciszek','Zucchero A Velo'],['s','Zofia Hart Dyke','Mississipi'],['b','Zofia Janusz','Jagienka']]],['2018',[['b','Lena Jarecka','Emma']]]]},
+ {k:'mwm',t:'Mistrzostwa Warszawy i Mazowsza',tot:'28 18 24',y:[['2026',[['g','Zuzanna Sasin','Juultje'],['g','Zuzanna Sasin','Pandemia'],['b','Nicole Koczut-Kaczmarek',"Subliem's Milano"],['b','Karolina Zielińska','Bonny EL']]],['2025',[['g','Zuzanna Sasin','Juultje'],['g','Karolina Zielińska','Bonny EL'],['s','Zuzanna Sasin','Pandemia'],['b','Aleksandra Czarnecka','Jagienka'],['b','Julia Kurcweil','Playboy Global Explosion'],['b','Zofia Krzeszewska','Cesja']]],['2024',[['g','Aleksandra Czarnecka','Jagienka'],['s','Lena Rasztawicka','El Nino'],['s','Karolina Szaniawska','Jefferson Airplane'],['s','Julia Zujkiewicz','Longlife'],['b','Róża Laskowska','Junior'],['b','Aleksandra Czarnecka','Juultje']]],['2023',[['g','Kalina Sierakowska',"Helaba D'Insegotte"],['g','Aleksandra Czarnecka','Juultje'],['g','Gabriela Lewandowska','Jagienka'],['g','Julia Zujkiewicz','Longlife'],['s','Anna Miłoszewska','Zucchero A Velo'],['b','Gabriela Lewandowska','Junior'],['b','Zofia Ciszek','Rockford'],['b','Aleksandra Kołodziejczyk',"All'Aria Aporta WM"]]],['2022',[['g','Gabriela Lewandowska','Junior'],['g','Zofia Janusz','Jagienka'],['g','Jagoda Krauze','Himena'],['s','Iga Puławska','Medocinthe VDL'],['b','Zofia Ciszek','Dżarna'],['b','Zofia Janusz','Gateau Hello Dolly'],['b','Carmen Egurrola','Milo']]],['2021',[['gb','Zofia Ciszek','Zucchero A Velo'],['gs','Nikola Miłoszewska','Grad'],['gs','Karolina Szaniawska','Himena'],['gs','Zofia Janusz','Jagienka'],['g','Michalina Lewandowska','Emma'],['s','Iga Sekuła','Maidi'],['b','Zofia Hart Dyke','Mississipi']]],['2020',[['g','Mikołaj Glasser',"Let's Make Money"],['s','Aleksandra Wernerowicz','Mississipi'],['s','Kaja Kamieniecka','El-Vis'],['s','Zofia Ciszek','Zucchero A Velo'],['s','Nikola Miłoszewska','Midnight Magic'],['s','Karolina Szaniawska','Himena'],['b','Michał Siejek','Hamilton']]],['2019',[['g','Karolina Klusek','Iskra'],['g','Lena Jarecka','Emma'],['g','Karolina Szaniawska','Halogen'],['g','Iga Puławska','Emma'],['s','Karolina Klusek','Nevada Royal Z'],['bb','Karolina Klusek','Vales Blueray'],['b','Weronika Sobczak','Bolivar'],['b','Zofia Ciszek','Bełt']]],['2018',[['g','Julia Kokot','Wiking'],['gs','Karolina Szaniawska','Kuba'],['gb','Karolina Klusek','Vales Blueray'],['s','Zuzanna Tomaszewska','Fluks']]],['2017',[['g','Karolina Klusek','Vales Blueray'],['g','Martyna Klimczak','El-Vis'],['b','Paulina Misior','Just Cherry'],['b','Lena Jarecka','Emma']]],['2016',[['g','Lindsay Davis-Miller','El-Vis'],['b','Magdalena Kostro','Korys Lapis']]]]},
+ {k:'cf',t:'Cavaliada Future',tot:'8 15 20',y:[['2025/26',[['gsssb','Zuzanna Sasin','Juultje']]],['2023/24',[['s','Róża Laskowska','Junior']]],['2023',[['gs','Kalina Sierakowska',"Helaba D'Insegotte"]]],['2022/23',[['gb','Michalina Lewandowska','Dżarna / Like a Lion B'],['sbbb','Zofia Krzeszewska','Vales Blueray'],['bbb','Gabriela Lewandowska','Junior']]],['2021/22',[['gggsbb','Zofia Janusz','Jagienka'],['gssssbb','Zofia Hart Dyke','Mississipi'],['gsbbb','Zofia Ciszek','Zucchero A Velo / Dżarna'],['','Iga Sekuła','Maidi']]],['2021',[['ssbb','Karolina Wernerowicz','Vales Blueray'],['sb','Zofia Ciszek','Bełt']]],['2016/17',[['bb','Karolina Klusek','Iskra']]]]},
+ {k:'sopot',t:'CSIO Sopot Young Stars',tot:'1 6 3',y:[['2025',[['sss','Aleksandra Czarnecka','Jagienka']]],['2024',[['','Aleksandra Czarnecka','Jagienka']]],['2023',[['gs','Julian Laskowski','Playboy Global Explosion'],['','Anna Miłoszewska','Zucchero A Velo']]],['2022',[['s','Kalina Sierakowska',"Helaba D'Insegotte"],['s','Zofia Janusz','Gateau Hello Dolly'],['bbb','Gabriela Lewandowska','Junior']]],['2021',[['','Karolina Wernerowicz','Vales Blueray']]]]},
+ {k:'int',t:'Zawody międzynarodowe',tot:'1 2 0',y:[['2025',[['g','Michał Siejek','Campino 574 · CSI3*-W Cavaliada Warszawa, Six Bar 150–190 cm'],['s','Aleksandra Półgrabska','CSI1* Barczewo, Elite Tour 110 cm']]],['2019',[['s','Michał Siejek','Hamilton · CSIYH1* Sopot, finał 7-latków 130 cm']]]]},
+ {k:'plj',t:'Polska Liga Jeździecka',tot:'1 0 2',y:[['2023',[['g','Karolina Szaniawska','Jefferson Airplane · Brązowa Runda 120 cm'],['b','Michał Siejek','Campino 574 · Złota Runda 140 cm'],['b','Drużyna AJD','Drużynowy Puchar Polski PLJ: Z. Kaleta, M. Siejek, J. Niedzielska, K. Szaniawska']]]]},
+ {k:'kadra',t:'Powołania do kadr',tot:null,y:[['2026',[['','Kadra Mazowsza','Zuzanna Sasin, Aleksandra Czarnecka, Karolina Zielińska, Aleksandra Półgrabska, Weronika Skorek']]],['2025',[['','Kadra Mazowsza','Aleksandra Czarnecka, Karolina Zielińska, Karolina Szaniawska']]],['2024',[['','Kadra Mazowsza','Aleksandra Czarnecka, Róża Laskowska, Anna Miłoszewska, Julia Zujkiewicz, Julian Laskowski, Karolina Szaniawska']]],['2023',[['','Kadra Mazowsza','Gabriela Lewandowska, Zofia Janusz, Julian Laskowski, Zuzanna Kaleta']]],['2022',[['','Kadra Narodowa','Karolina Wernerowicz'],['','Kadra Mazowsza','Zofia Ciszek, Zofia Hart Dyke, Zofia Janusz, Nikola Miłoszewska, Karolina Szaniawska, Karolina Wernerowicz']]],['2021',[['','Kadra Mazowsza','Zofia Ciszek, Karolina Szaniawska, Karolina Wernerowicz']]],['2020',[['','Kadra Mazowsza','Zofia Ciszek, Karolina Klusek, Nikola Miłoszewska']]],['2019',[['','Kadra Mazowsza','Karolina Szaniawska, Karolina Klusek']]],['2018',[['','Kadra Mazowsza','Karolina Klusek']]]]}
+];
+const HOF=[
+ ['AJD Best Rider','Najlepszy jeździec sezonu halowego i otwartego',[['2024/25','Aleksandra Czarnecka i Karolina Zielińska'],['2023/24','Aleksandra Czarnecka'],['2022/23','Julian Laskowski']],'best-2425'],
+ ['AJD Vigor Master','Najwięcej startów w obu sezonach',[['2024/25','Zuzanna Sasin'],['2023/24','Julia Zujkiewicz'],['2022/23','Julia Niedzielska']],'vigor-2425'],
+ ['AJD Precision Master','Najwięcej czystych przejazdów w obu sezonach',[['2024/25','Natalia Słomka'],['2023/24','Zuzanna Sasin'],['2022/23','Anna Miłoszewska']],'prec-2425'],
+ ['AJD Fail Master','Upadek w przejeździe kwalifikacyjnym w sezonie halowym lub otwartym',[['2024/25','nie przyznano 🙂'],['2023/24','Julia Kurcweil'],['2022/23','Zofia Ciszek, Anna Miłoszewska, Karolina Szaniawska']],null],
+ ['AJD Active Horse','Konie z największą liczbą startów w obu sezonach',[['2024/25','Gateau Hello Dolly, Juultje, Jagienka, Unnamed, Ombos Zilverster, Pandemia, Bonny EL, Banda, Nemo Z Izb, Vincent'],['2023/24','Longlife, Jagienka, Jefferson Airplane, Chantal, Elwis, Hamilton, Juultje, Ombos Zilverster, Markiza, Bonny EL, Salma, Lorisa'],['2022/23','Playboy Global Explosion, Jefferson Airplane, Zucchero a Velo, Markiza, Epopeja, Banda, Flying Dream, Cashmir Bijou, Juultje, Vales Blueray']],'horse-2425']
+];
+const CAL={
+ '2026':[['24–31.01','Zgrupowanie zimowe, Salio','zgr'],['21–22.03','Konsultacje skokowe z Bohdanem Sas-Jaworskim','szk'],['12.04','Zawody wiosenne','zaw'],['30.05','Szkolenie ogólnojeździeckie z Jarosławem Wierzchowskim','szk'],['4.06','Egzaminy na odznaki jeździeckie (JK, BOJ, SOJ)','egz'],['14.06','Zawody u progu lata','zaw'],['7–15.08','Zgrupowanie letnie, Salio','zgr']],
+ '2025':[['25.01','Konsultacje skokowe z Bohdanem Sas-Jaworskim','szk'],['9–16.02','Zgrupowanie zimowe, Salio','zgr'],['1–2.03','Konsultacje jeździeckie z Darią Kobiernik','szk'],['23.03','Zawody wiosenne','zaw'],['11.05','Majówka w AJD','zaw'],['31.05–1.06','AJD Summer Jumping: Powitanie lata (ZRiT), AJD Grand Opening i Dzień Dziecka','zaw'],['19.06','Egzaminy na odznaki jeździeckie (JK, BOJ, SOJ)','egz'],['27–29.06','Mazowiecki Jumping, zawody regionalne i towarzyskie w skokach','zaw'],['13–25.08','Zgrupowanie letnie, Gajewniki','zgr'],['26–28.09','AJD Summer Jumping: Pożegnanie lata (ZRiT)','zaw'],['11.10','Szkolenie ogólnojeździeckie z Jarosławem Wierzchowskim','szk'],['11.11','Egzaminy na odznaki jeździeckie (JK, BOJ, SOJ)','egz'],['30.11','Zawody mikołajkowe','zaw']],
+ '2024':[['13–20.01','Zgrupowanie zimowe, Salio','zgr'],['25.02','Zawody walentynkowe','zaw'],['9–10.03','Warsztaty z Annamarią Sobierajską o jeździeckiej osobowości w sieci','szk'],['7.04','Zawody wiosenne','zaw'],['9.06','AJD Summer Fun Tour, I etap i targi Eco Equi Fair','zaw'],['16.06','Szkolenie z suplementacji i pielęgnacji koni (Sklep Jeździecki Karina)','szk'],['23.06','AJD Summer Fun Tour, II etap','zaw'],['7.07','AJD Summer Fun Tour, III etap','zaw'],['28.07','AJD Summer Fun Tour, finał','zaw'],['5–15.08','Zgrupowanie letnie, Gajewniki','zgr'],['27.10','Zawody o puchar czarnego kota i Gala AJD','zaw'],['23.11','Konsultacje z Małgorzatą Morsztyn-Hoppe','szk'],['15.12','Zawody gwiazdkowe','zaw']]
+};
+const KIND={zaw:['Zawody','k-zaw'],szk:['Szkolenie','k-szk'],zgr:['Zgrupowanie','k-zgr'],egz:['Egzaminy','k-egz']};
+const MEDIA=[
+ ['5.01.2026','Jeździecki rok w Dawidach','Głos Pruszkowa, GPR24.pl','https://gpr24.pl/artykul/jezdziecki-rok-w-dawidach-n1778027'],
+ ['21.11.2025','Nie muszą namawiać dzieci do uprawiania sportu. Brakuje miejsc. Ogromne sukcesy','Przegląd Sportowy Onet','https://przegladsportowy.onet.pl/inne-sporty/nie-musza-namawiac-dzieci-do-uprawiania-sportu-brakuje-miejsc-ogromne-sukcesy/yhrm69n'],
+ ['16.11.2025','Sukcesy jeźdźców z Dawid na warszawskiej Cavaliadzie','Przegląd Regionalny','https://www.przegladregionalny.pl/artykul/9880%2Csukcesy-jezdzcow-z-dawid-na-warszawskiej-cavaliadzie'],
+ ['7.10.2025','Jeździeckie pożegnanie lata w Dawidach','Przegląd Regionalny','https://www.przegladregionalny.pl/artykul/9699,jezdzieckie-pozegnanie-lata-w-dawidach'],
+ ['18.07.2025','Na grzbiecie marzeń. Akademia Jeździecka Dawidy tworzy przyszłe mistrzynie polskiego jeździectwa','Portal i.pl, wideo i artykuł; także Warszawa Nasze Miasto','https://i.pl/na-grzbiecie-marzen-akademia-jezdziecka-dawidy-tworzy-przyszle-mistrzynie-polskiego-jezdziectwa/ar/c2p2-27780291'],
+ ['18–20.07.2025','Na grzbiecie marzeń (wydanie drukowane, s. 5)','Polska Metropolia Warszawska nr 57(2464)','https://www.prasa24.pl/gazeta/metropolia-warszawska/2025-07-18,dw.html'],
+ ['9.07.2025','Zawody Jeździeckie w Dawidach (s. 7)','Przegląd Regionalny nr 323(8)','https://static2.przegladregionalny.pl/data/wysiwig/2025/07/08/PR-323-www.pdf'],
+ ['30.05.2025','AJD Summer Jumping już w ten weekend','Przegląd Regionalny','https://www.przegladregionalny.pl/artykul/8977,ajd-summer-jumping-juz-w-ten-weekend'],
+ ['30.04.2025','Gala finałowa Pereł Mazowsza 2024 – wyróżniono lokalne talenty (s. 8–9)','Przegląd Regionalny nr 314(8)','https://static2.przegladregionalny.pl/data/wysiwig/03-wydania-pdf/PR-314-www.pdf'],
+ ['25.04.2025','Gala Pereł Mazowsza 2024 – wielki finał w Tarczynie!','Przegląd Regionalny','https://www.przegladregionalny.pl/artykul/8784,gala-perel-mazowsza-2024-wielki-final-w-tarczynie'],
+ ['16.04.2025','Gala „Perły Mazowsza” 2024 – wielki finał w powiecie pruszkowskim (s. 12–13)','Przegląd Regionalny nr 312(8)','https://static2.przegladregionalny.pl/data/wysiwig/03-wydania-pdf/PR-312-www.pdf'],
+ ['11.04.2025','Gala „Perły Mazowsza” 2024 – wielki finał w Pruszkowie','Przegląd Regionalny','https://www.przegladregionalny.pl/artykul/8707,gala-perly-mazowsza-2024-wielki-final-w-pruszkowie'],
+ ['1.04.2025','Zwycięzcy Pereł Mazowsza 2024 z powiatów pruszkowskiego i grodziskiego wybrani!','Przegląd Regionalny','https://www.przegladregionalny.pl/artykul/8647,zwyciezcy-perel-mazowsza-2024-z-powiatow-pruszkowskiego-i-grodziskiego-wybrani'],
+ ['19.12.2023','Reportaż z Mikołajkowego Pikniku Fundacji Multisport w AJD / Akademii Kucania','TVP1 (wideo)','https://www.facebook.com/share/v/19QmxoADcW/'],
+ ['16.12.2023','Reportaż z Halowych Zawodów Ogólnopolskich w Sopocie, z wywiadem z zawodniczką AJD','TVP3 Gdańsk (wideo)','https://www.facebook.com/share/v/1Br3pBiddD/']
+];
+const RULES=[
+ ['Zapisy i terminy',[
+  'Na jazdy zapisujemy wyłącznie wcześniej: telefonicznie, SMS-em lub mailem. Rezerwacja jest potwierdzona, gdy potwierdzimy ją na piśmie (SMS, e-mail) albo ustnie przez telefon.',
+  'Wszystkie rozmowy telefoniczne są nagrywane. Spory rozstrzygamy na podstawie nagrania.',
+  'Jazdy odbywają się przez cały rok według harmonogramu Akademii, z wyjątkiem świąt, przerw świątecznych, ferii i wakacji.',
+  'Godziny jazd są w grafiku w biurze i u instruktora. Można zapisywać się z tygodnia na tydzień albo na stały termin.',
+  'Stały termin to cotygodniowa rezerwacja na cały rok szkolny, tylko z karnetem. Odwołanie wymaga co najmniej 24 godzin wyprzedzenia, inaczej jazda jest płatna. Koniec karnetu nie kończy stałego terminu.']],
+ ['Płatności i karnety',[
+  'Opłatę wnosimy przed jazdą według cennika: przelewem, gotówką, kartą lub BLIK-iem (w godzinach pracy biura). Posiadacze karnetu okazują kartę karnetu w biurze, a poza godzinami biura instruktorowi.',
+  'Karnet rekreacyjny jest ważny 12 tygodni od zakupu, sportowy 8 tygodni. Zawieszenie lub przedłużenie tylko przy udokumentowanej chorobie, na pisemny wniosek wysłany na biuro@akademiakucania.pl.',
+  'Osoby bez stałego terminu mogą kupić karnet, ale nie gwarantuje on miejsc w wybranych godzinach.',
+  'Prawidłowo odwołaną jazdę można wykorzystać w innym uzgodnionym terminie.',
+  'Karnety są imienne i bezzwrotne. Przy dłuższej chorobie można przekazać karnet członkowi rodziny. Nie ma karnetów łączonych: każdy rodzaj jazd ma swój karnet. Niewykorzystane jazdy przepadają.']],
+ ['Na jeździe',[
+  'Jazda trwa 60 minut. Prosimy przychodzić 20–30 minut wcześniej, żeby przygotować konia (początkujący przygotowują go z instruktorem w czasie jazdy). Problemy zgłaszamy od razu, późniejsze reklamacje nie są rozpatrywane.',
+  'Spóźnienie skraca jazdę, godzina zakończenia się nie zmienia.',
+  'Nieobecność zgłaszamy telefonicznie lub SMS-em na 608 788 276 najpóźniej 24 godziny wcześniej. Odwołanie jest ważne dopiero po potwierdzeniu. Instruktorzy nie przyjmują zgłoszeń. Późne odwołanie lub nieobecność liczy się jako jazda odbyta.',
+  'Akademia może odwołać jazdę z powodu pogody, niedostępności konia lub innych przyczyn niezależnych od niej i zaproponuje nowy termin.',
+  'Przydział konia podaje biuro najwcześniej 3 godziny przed jazdą (po godzinach biura instruktor). Jeździec potwierdza go 30 minut przed jazdą i tylko to potwierdzenie jest wiążące.',
+  'Konie dobieramy do wzrostu, wagi, umiejętności i rodzaju treningu. Nie można odmówić jazdy ani zamienić konia, bo się go nie lubi. Jeździec sam przygotowuje konia, dba o sprzęt, po jeździe myje wędzidło i odkłada sprzęt na miejsce w siodlarni. Siodeł nigdy nie kładziemy na ziemi.',
+  'Akademia może odmówić jazdy osobom ważącym powyżej 90 kg.',
+  'Jazdy grupowe odbywają się przy co najmniej 50% obecności. Przy mniejszej mogą zostać odwołane albo zamienione na indywidualne za dopłatą.',
+  'Wyjątkowo jeźdźców indywidualnych można połączyć w grupę, po uzgodnieniu z instruktorem i jeźdźcami.',
+  'Jazdy mogą prowadzić różni instruktorzy na różnych koniach. W razie nagłej choroby Akademia może zmienić instruktora bez uprzedzenia. O koniu, metodach i planie decyduje instruktor, ostateczny przydział należy do biura.']],
+ ['Bezpieczeństwo',[
+  'Jeździec ma odpowiedni strój: kask jeździecki, buty na gładkiej podeszwie z małym obcasem, długie spodnie i rękawiczki.',
+  'Stajnia nie zapewnia pełnego wyposażenia ochronnego. Kaski (do 58 cm) i kamizelki ochronne wypożyczamy bezpłatnie.',
+  'W jazdach uczestniczą tylko osoby, które oświadczyły brak przeciwwskazań zdrowotnych. Za niepełnoletnich oświadczenie podpisuje opiekun prawny.']]
+];
+const PRALNIA=[['Czaprak kolorowy','15','20'],['Czaprak biały','20','25'],['Czaprak ujeżdżeniowy','20','25'],['Czaprak z owczej wełny','20','25'],['Podkładka pod siodło','30','35'],['Podkładka futro','40','45'],['Pokrowiec na siodło','10','15'],['Derka polarowa*','18,40–24','23–30'],['Derka siatkowa','24','30'],['Derka wełniana*','30–39','50–55'],['Derka bez podszycia*','24–32','30–40'],['Derka 100–200 g*','32–40','40–50'],['Derka 200–300 g*','40–48','50–60'],['Derka 300–500 g*','48–56','60–70'],['Kaptur przy derce','10,40','13'],['Impregnacja derki**','32–40','40–50'],['Ochraniacze transportowe (komplet)','42,40','53'],['Ochraniacze treningowe (komplet)','28,80','36'],['Ochraniacz na ogon','10,40','13'],['Ochraniacze na piętki','8','10'],['Owijki (komplet)','26,40','33'],['Podkładka pod owijki','5,60','7'],['Kaloszki (1 szt.)','7,20','9'],['Kantar','9,60','12'],['Maska przeciw owadom','8','10'],['Uwiąz, pasy','6,40','8'],['Torba na boks','38,40','48'],['Szczotka plastikowa','4,80','6'],['Szczotka z naturalnego włosia','8','10'],['Rękawica','5,60','7'],['Rękawica z naturalnego futra','11,20','14']];
+const PAST=[['Zawody u progu lata','14.06.2026'],['Zawody Wiosenne w Pszczelim Ulu','12.04.2026'],['Zawody Mikołajkowe','30.11.2025'],['Zawody o Puchar Biedronki','11.05.2025'],['Zawody Wiosenne','23.03.2025'],['Zawody Gwiazdkowe','15.12.2024'],['Zawody o Puchar Czarnego Kota','27.10.2024'],['AJD Summer Fun Tour, finał','28.07.2024'],['AJD Summer Fun Tour, III etap','7.07.2024'],['AJD Summer Fun Tour, II etap','23.06.2024'],['AJD Summer Fun Tour, I etap','9.06.2024'],['Zawody Wiosenne','7.04.2024'],['Zawody Walentynkowe','25.02.2024'],['Zawody Mikołajkowe','9.12.2023']];
+
+/* ---------- elementy wspólne ---------- */
+const head=(crumb,title,lead,sub)=>`<div class="pagehead"><div class="wrap"><div class="crumbs label"><a href="#start">AJD</a><span>/</span><span>${crumb}</span></div><h1>${title}</h1>${lead?`<p>${lead}</p>`:''}</div><svg class="ghost" viewBox="200 60 680 300" aria-hidden="true"><use href="#ajd-horse"/></svg></div>${sub||''}`;
+const subnav=(grp,cur)=>{const g=NAV.find(x=>x.k===grp);return `<nav class="subnav" aria-label="${g.t}"><div class="wrap">${g.items.map(i=>`<a href="#${i[0]}" class="${i[0]===cur?'on':''}">${i[1]}</a>`).join('')}</div></nav>`};
+const contactCards=`<div class="contact-grid">
+ <div class="cc"><span class="label" style="color:var(--acc)">Jazdy, półkolonie, przedszkole</span><span class="big">608 788 276</span><p>Zapisy na jazdy, kucykowe przedszkole i półkolonie. Tu zgłaszasz też nieobecność, najpóźniej 24 godziny przed jazdą.</p></div>
+ <div class="cc"><span class="label" style="color:var(--acc)">Urodziny, wizyty kucyków, pralnia</span><span class="big">730 023 333</span><p>Urodziny z kucykami w ośrodku, wyjazdy kucyków do przedszkoli w Warszawie i okolicach oraz Prrr…alnia.</p></div>
+ <div class="cc"><span class="label" style="color:var(--acc)">E-mail</span><span class="big" style="font-size:1.25rem">biuro@akademiakucania.pl</span><p>Zapisy mailowe oraz wnioski o zawieszenie karnetu.</p></div></div>`;
+
+/* ---------- podstrony ---------- */
+const PAGES={
+start:()=>`
+<div class="hero"><div class="wrap">
+  <div class="intro">
+    <span class="label" style="opacity:.8">Dawidy · gmina Raszyn · na granicy Warszawy</span>
+    <h1>Od pierwszego kuca do Grand Prix</h1>
+    <p>Wiodący klub jeździecki na Mazowszu i jeden z najaktywniejszych w kraju. Sport dla zawodników w każdym wieku i szkółka Akademia Kucania dla tych, którzy dopiero zaczynają.</p>
+    <div class="btns"><a class="btn fill" href="#szkolka">Chcę zacząć jeździć <i class="arr"></i></a><a class="btn" href="#klub">Sport w AJD <i class="arr"></i></a></div>
+  </div>
+  <div class="shot">${img(IMG.hero,'Zawodnik AJD na parkurze')}</div>
+</div></div>
+<div class="ticker"><div class="wrap">
+  <div><b class="num">80+</b><span>medali mistrzostw</span></div>
+  <div><b class="num">~50</b><span>zawodników startuje co roku</span></div>
+  <div><b class="num">40+</b><span>kuców i koni w szkółce</span></div>
+  <div><b class="num">33</b><span>powołania do Kadry Mazowsza</span></div>
+</div></div>
+<section><div class="wrap">
+  <div class="sec-h"><span class="label">Plan parkuru</span><h2>Przejedź przez nasz ośrodek</h2><p class="muted" style="max-width:60ch">Każda przeszkoda prowadzi do innej części AJD. Kliknij numer albo wybierz z listy.</p></div>
+  <div class="course">
+    <div class="arena">${courseSVG()}</div>
+    <ol class="legend">${COURSE.map((c,i)=>`<li><a href="#${c[0]}"><span class="n">${i+1}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a></li>`).join('')}</ol>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="duo">
+    <a class="door" href="#szkolka">${img(IMG.kucania[0],'Dzieci na kucach w Akademii Kucania')}<div class="txt"><span class="label">Akademia Kucania · od 2012</span><h3>Szkółka i rekreacja</h3><p>Dla dzieci i dorosłych na każdym poziomie, od oprowadzanek po treningi dla zaawansowanych.</p><ul><li>Jazdy</li><li>Półkolonie</li><li>Kucykowe przedszkole</li><li>Urodziny</li></ul></div></a>
+    <a class="door" href="#klub">${img(IMG.home[0],'Zawodniczka AJD w konkursie skoków')}<div class="txt"><span class="label">Akademia Jeździecka Dawidy</span><h3>Sport jeździecki</h3><p>Dla osób z własnym koniem lub kucem, chcących go wydzierżawić albo kupić.</p><ul><li>Treningi skokowe</li><li>Starty krajowe i międzynarodowe</li><li>Zgrupowania</li></ul></div></a>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="badges">
+    <div><span class="label" style="color:var(--acc)">2025</span><h3>Sportowy ORLEN</h3><p>Klub uczestniczył w programie, a ORLEN był sponsorem klubu.</p></div>
+    <div><span class="label" style="color:var(--acc)">2024</span><h3>Perły Sportu</h3><p>Gminy Raszyn i Powiatu Pruszkowskiego w Plebiscycie Perły Mazowsza.</p></div>
+    <div><span class="label" style="color:var(--acc)">PZJ</span><h3>Certyfikat</h3><p>Ośrodek ma certyfikat Polskiego Związku Jeździeckiego.</p></div>
+    <div><span class="label" style="color:var(--acc)">Raszyn</span><h3>Karta Mieszkańca</h3><p>10% zniżki na jazdy rekreacyjne, oprowadzanki, półkolonie i urodziny.</p></div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Najbliżej w kalendarzu</span><h2>Sezon 2026</h2></div>
+  <div class="cal-year">${CAL['2026'].slice(0,4).map(evRow).join('')}</div>
+  <a class="btn dark" href="#kalendarz">Cały kalendarz <i class="arr"></i></a>
+</div></section>`,
+
+klub:()=>head('Klub AJD','Akademia Jeździecka Dawidy','Wiodący klub jeździecki na Mazowszu i jeden z najaktywniejszych w kraju.',subnav('klub','klub'))+`
+<section><div class="wrap split">
+  <div class="prose">
+    <p style="font-size:1.15rem">Oferujemy sport jeździecki w każdym wieku osobom, które mają własnego konia lub kuca, chcą go wydzierżawić albo potrzebują wsparcia przy zakupie.</p>
+    <p>Regularnie stajemy na podium mazowieckich rankingów klubowych w skokach przez przeszkody i w sporcie dzieci i młodzieży. W 2025 roku klub uczestniczył w programie Sportowy ORLEN, a ORLEN był sponsorem klubu.</p>
+    <p>Co roku około 50 zawodników startuje w zawodach towarzyskich, regionalnych, ogólnopolskich i międzynarodowych: Mistrzostwach i Pucharach Polski, Mistrzostwach i Pucharach Warszawy i Mazowsza, Polskiej Lidze Jeździeckiej, Cavaliadzie, Cavaliadzie Future i CSIO Sopot Young Stars.</p>
+    <p>Mamy na koncie ponad 80 medali mistrzostw we wszystkich kategoriach, a nasi zawodnicy są regularnie powoływani do Kadry Mazowsza w skokach przez przeszkody.</p>
+    <div class="btns" style="margin-top:6px"><a class="btn dark" href="#sukcesy">Największe sukcesy <i class="arr"></i></a><a class="btn" href="#kadra" style="color:var(--acc)">Kadra 2025/26 <i class="arr"></i></a></div>
+  </div>
+  <div class="pic">${img(IMG.home[1],'Zawodnicy AJD')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="gallery">${IMG.home.slice(2).concat(IMG.staff).map(i=>`<div class="cell">${img(i,'Zdjęcie z życia klubu')}</div>`).join('')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Co robimy</span><h2>Więcej niż treningi</h2></div>
+  <div class="offer">
+    <article><h3>Trening koni</h3><p>Trenujemy nie tylko jeźdźców, ale i konie. Mamy też konie AJD na sprzedaż.</p></article>
+    <article><h3>Zgrupowania</h3><p>Letnie i zimowe zgrupowania wyjazdowe, ostatnio w Salio i Gajewnikach.</p></article>
+    <article><h3>Zawody</h3><p>Od pony games po Grand Prix w skokach, klubowe i oficjalne, plus warsztaty i szkolenia licencyjne PZJ.</p></article>
+  </div>
+</div></section>`,
+
+kadra:()=>head('Klub AJD','Kadra AJD','Kadra trenerska i zawodnicza w sezonie 2025/26.',subnav('klub','kadra'))+`
+<section><div class="wrap">
+  <div class="sec-h"><span class="label">Trenerzy</span><h2>Kto prowadzi treningi</h2></div>
+  <div class="coaches">${COACHES.map(c=>`<article class="coach"><div class="pic">${IMG.coaches[c[0]]?img(IMG.coaches[c[0]],c[0]):'<div class="ph">Zdjęcie z obecnej strony</div>'}</div><div class="t"><span class="label">${c[1]}</span><h3>${c[0]}</h3></div></article>`).join('')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Zawodnicy</span><h2>Lista startowa 2025/26</h2></div>
+  <div class="tiers" role="tablist">${['Wszyscy','PRO','CHAMPION','WINNER','RIDER'].map((t,i)=>`<button class="chip ${i?'':'on'}" data-tier="${t}">${t}</button>`).join('')}</div>
+  <ul class="roster" id="roster"></ul>
+  <div class="key"><span>${pips('g')} złoto</span><span>${pips('s')} srebro</span><span>${pips('b')} brąz</span><span>(Mistrzostwa lub Puchar Polski, Warszawy i Mazowsza)</span><span>${pips('t')} inne ważne osiągnięcie</span></div>
+  <p class="also"><b>A także:</b> ${ALSO}.</p>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Galeria</span><h2>Zawodnicy AJD na parkurze</h2></div>
+  <div class="gallery">${IMG.riders.map(i=>`<div class="cell">${img(i,'Zawodnik AJD')}</div>`).join('')}</div>
+</div></section>`,
+
+sukcesy:()=>head('Klub AJD','Największe sukcesy','Medale i powołania naszych zawodników od 2015 roku.',subnav('klub','sukcesy'))+`
+<section><div class="wrap">
+  <div class="tally">
+    <div><span class="label" style="color:var(--acc)">Mistrzostwa Polski</span><b class="num">16</b><span class="muted">7 złotych, 5 srebrnych, 4 brązowe</span></div>
+    <div><span class="label" style="color:var(--acc)">Mistrzostwa Warszawy i Mazowsza</span><b class="num">70</b><span class="muted">28 złotych, 18 srebrnych, 24 brązowe</span></div>
+    <div><span class="label" style="color:var(--acc)">Kadry</span><b class="num">34</b><span class="muted">33 powołania do Kadry Mazowsza i 1 do Kadry Narodowej</span></div>
+  </div>
+  <div class="comp-tabs" id="compTabs">${COMP.map((c,i)=>`<button class="chip ${i?'':'on'}" data-c="${c.k}">${c.t}</button>`).join('')}</div>
+  <div class="comp" id="comp"></div>
+</div></section>`,
+
+'hall-of-fame':()=>head('Klub AJD','Hall of fame','Nagrody klubowe przyznawane od sezonu 2022/23.',subnav('klub','hall-of-fame'))+`
+<section><div class="wrap"><div class="hof">${HOF.map(h=>`<article class="award">${h[3]?`<div style="aspect-ratio:16/9">${img(IMG.hof[h[3]],h[0])}</div>`:''}<span class="label" style="color:var(--acc)">${h[1]}</span><h3>${h[0]}</h3><dl>${h[2].map(r=>`<dt class="num">${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></article>`).join('')}</div></div></section>`,
+
+kalendarz:()=>head('Klub AJD','Kalendarz AJD','Zawody klubowe, szkolenia licencyjne PZJ, egzaminy i zgrupowania. Pozostałe terminy uzupełniamy na bieżąco.',subnav('klub','kalendarz'))+`
+<section><div class="wrap">
+  <div class="sec-h"><h2>2026</h2></div>
+  <div class="cal-year">${CAL['2026'].map(evRow).join('')}</div>
+  ${['2025','2024'].map(y=>`<details class="past"><summary>${y} · ${CAL[y].length} wydarzeń</summary><div class="cal-year">${CAL[y].map(evRow).join('')}</div></details>`).join('')}
+  <div class="gallery" style="margin-top:30px">${IMG.kalendarz.map(i=>`<div class="cell">${img(i,'Wydarzenie w AJD')}</div>`).join('')}</div>
+</div></section>`,
+
+media:()=>head('Klub AJD','AJD w mediach','Media tradycyjne i elektroniczne.',subnav('klub','media'))+`
+<section><div class="wrap"><ul class="press">${MEDIA.map(m=>`<li><span class="label" style="color:var(--acc)">${m[0]}</span><a href="${m[3]}" target="_blank" rel="noopener">${m[1]}</a><span class="src">${m[2]}</span></li>`).join('')}</ul></div></section>`,
+
+szkolka:()=>head('Szkółka','Akademia Kucania','Szkółka jeździecka i rekreacja w Dawidach od 2012 roku. Dla dzieci i dorosłych, na każdym poziomie.',subnav('szkolka','szkolka'))+`
+<section><div class="wrap split">
+  <div class="pic">${img(IMG.kucania[0],'Akademia Kucania')}</div>
+  <div class="prose">
+    <p style="font-size:1.15rem">Mamy ponad 40 kuców i koni, także do dzierżawy. Instruktorzy pracują pod okiem trenerów z certyfikatem Polskiego Związku Jeździeckiego.</p>
+    <p>Jeździmy na placu, w krytej hali i na lonżowniku. Prowadzimy też lekcje po angielsku. Treningi sportowe na własnym lub dzierżawionym koniu prowadzi <a href="#klub">Akademia Jeździecka Dawidy</a>.</p>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Oferta</span><h2>Co możesz u nas robić</h2></div>
+  <div class="offer">
+    <article><h3>Oprowadzanki</h3><p>Spacery na kucykach dla najmłodszych.</p></article>
+    <article><h3>Jazdy na lonży</h3><p>Pierwsze kroki dla początkujących, z instruktorem prowadzącym konia na lonży.</p></article>
+    <article><h3>Jazdy rekreacyjne i treningi</h3><p>Dla jeźdźców, którzy już jeżdżą samodzielnie, i dla zaawansowanych.</p></article>
+    <article><h3>Półkolonie</h3><p>Zimą i latem, od 5 lat, bez względu na poziom. Kilka pakietów z jazdami indywidualnymi lub grupowymi, hobby horse, hipologia, lonżowanie, pielęgnacja koni, zajęcia plastyczne i ruchowe, pony games, a latem basen.</p></article>
+    <article><h3>Kucykowe przedszkole</h3><p>Cykl zajęć: porozumiewanie się z koniem, siodłanie, pielęgnacja, karmienie, prowadzenie konia i jazda z ćwiczeniami.</p></article>
+    <article><h3>Kucyki w przedszkolach</h3><p>Przyjeżdżamy z kucykami do przedszkoli w Warszawie i okolicach, żeby dzieci mogły spróbować jazdy.</p></article>
+    <article><h3>Urodziny z kucykami</h3><p>Przyjęcia urodzinowe na terenie ośrodka.</p></article>
+    <article><h3>Odznaki jeździeckie</h3><p>Przygotowujemy do egzaminów, które odbywają się w ośrodku kilka razy w roku.</p></article>
+    <article><h3>Karta Mieszkańca Raszyna</h3><p>10% zniżki na jazdy rekreacyjne, oprowadzanki, półkolonie i urodziny.</p></article>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="gallery">${IMG.kucania.slice(1).map(i=>`<div class="cell">${img(i,'Akademia Kucania')}</div>`).join('')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Cennik</span><h2>Ceny jazd i półkolonii</h2><p class="muted">Na obecnej stronie cennik jest obrazkiem. Przeniesiemy go tutaj jako tabelę, żeby dało się go czytać na telefonie.</p></div>
+  <div class="callout"><div><span class="label" style="opacity:.8">Zapisy na jazdy, przedszkole i półkolonie</span><div class="ph-num">608 788 276</div></div><a class="btn fill" href="#regulamin">Regulamin jazd <i class="arr"></i></a></div>
+</div></section>`,
+
+regulamin:()=>head('Szkółka','Regulamin jazd konnych','Najważniejsze zasady zapisów, płatności i bezpieczeństwa w Akademii Kucania.',subnav('szkolka','regulamin'))+`
+<section><div class="wrap"><div class="rule-groups">${(()=>{let n=0;return RULES.map(g=>`<div><h3>${g[0]}</h3><ol class="rules" style="counter-reset:r ${n}">${g[1].map(r=>(n++,`<li>${r}</li>`)).join('')}</ol></div>`).join('')})()}</div></div></section>`,
+
+english:()=>head('Szkółka','Akademia Kucania','Riding school and leisure in Dawidy, on the border of Warsaw, since 2012.',subnav('szkolka','english'))+`
+<section><div class="wrap split">
+  <div class="prose" lang="en">
+    <p style="font-size:1.15rem">We teach riding at every level: pony walks for the youngest, lunge lessons for beginners, leisure rides and training for advanced riders.</p>
+    <p>We have more than 40 ponies and horses, also available for lease. Our instructors work under trainers certified by the Polish Equestrian Federation. We ride in the outdoor arena, the indoor arena and the lunging ring.</p>
+    <p>We also run winter and summer day camps from age 5, a pony kindergarten, pony visits to kindergartens and birthday parties with ponies, and we prepare riders for riding badge exams.</p>
+    <p>Sports training is run by the <a href="#klub">Akademia Jeździecka Dawidy</a> club. Cafe Parkour is open on site all year round.</p>
+  </div>
+  <div class="pic">${img(IMG.kucania[1],'Akademia Kucania')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">${contactCards.replace('Jazdy, półkolonie, przedszkole','Rides and day camps').replace('Urodziny, wizyty kucyków, pralnia','Pony kindergarten, trips and parties').replace('E-mail','E-mail')}</div></section>`,
+
+zawody:()=>head('Zawody klubowe','Zawody klubowe w AJD','Organizujemy je od 2023 roku. Od debiutów z asystą po Grand Prix.')+`
+<section><div class="wrap split">
+  <div class="prose">
+    <p style="font-size:1.15rem">Zawody klubowe to najprostszy sposób na pierwszy start: debiuty z asystą, ślepy parkur i cavaletti, a dla bardziej doświadczonych skoki do Grand Prix 80 cm i wyżej.</p>
+    <p>Organizatorzy mogą odwołać konkurs, jeśli zgłosi się mniej niż 8 par. Pytania o zawody: zawody@ajd.org.pl.</p>
+    <div class="btns"><a class="btn dark" href="https://drive.google.com/file/d/1XY_HEOg895dP2LaPPnp4IcqFYRXGQ3sw/view?usp=sharing" target="_blank" rel="noopener">Regulamin zawodów <i class="arr"></i></a><a class="btn" style="color:var(--acc)" href="https://www.facebook.com/share/p/1DeZ4sQXWL/" target="_blank" rel="noopener">Program zawodów <i class="arr"></i></a></div>
+  </div>
+  <div class="pic">${img(IMG.zawody,'Zawody klubowe w AJD')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Konkursy</span><h2>Siedem konkursów</h2></div>
+  <div class="classes">${[['Debiuty','Pony games, dopuszczalna asysta'],['Debiuty','Ślepy parkur'],['Debiuty','Cavaletti'],['40 cm','Skoki mini LL, konkurs dokładności'],['60 cm','Skoki LL, na styl jeźdźca'],['70 cm','Skoki LL, z trafieniem w normę czasu'],['80 cm+','Skoki Grand Prix, konkurs zwykły']].map((c,i)=>`<div class="cls"><span class="label muted">Konkurs ${i+1}</span><span class="h">${c[0]}</span><span>${c[1]}</span><span class="bar" style="width:${30+i*10}%"></span></div>`).join('')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Wpisowe</span><h2>Ile kosztuje start</h2></div>
+  <div class="fees">
+    <div class="fee"><span>Koń klubowy, konkursy 1–3</span><b class="num">250 zł</b></div>
+    <div class="fee"><span>Koń klubowy, konkursy 4–5</span><b class="num">280 zł</b></div>
+    <div class="fee"><span>Koń klubowy, konkursy 6–7</span><b class="num">320 zł</b></div>
+    <div class="fee alt"><span>Koń prywatny, każdy konkurs</span><b class="num">200 zł</b><small class="muted">Także dzierżawy i współdzierżawy w dniu dzierżawy.</small></div>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Archiwum</span><h2>Odbyte zawody</h2></div>
+  <ul class="past-ev">${PAST.map(p=>`<li><b>${p[0]}</b><span class="num">${p[1]}</span></li>`).join('')}</ul>
+</div></section>`,
+
+osrodek:()=>head('Ośrodek','Ośrodek w Dawidach','Na granicy Warszawy: około 15–20 minut od centrum i 10 minut od Ursynowa.',subnav('osrodek','osrodek'))+`
+<section><div class="wrap">
+  <div class="offer">
+    <article><h3>Plac z nawierzchnią kwarcową</h3><p>Duży plac do skoków i jazd na zewnątrz.</p></article>
+    <article><h3>3 hale</h3><p>Jeździmy przez cały rok, niezależnie od pogody.</p></article>
+    <article><h3>Lonżownik i karuzela</h3><p>Do nauki na lonży i ruchu koni.</p></article>
+    <article><h3>Stajnie, padoki i kwaterki</h3><p>Kilka stajni na terenie ośrodka.</p></article>
+    <article><h3>Transport koni</h3><p>Klubowy transport na zawody i zgrupowania.</p></article>
+    <article><h3>Ochrona małoletnich</h3><p>Stosujemy standardy ochrony małoletnich.</p></article>
+  </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Dojazd</span><h2>Warszawska 32, 05-090 Dawidy</h2></div>
+  <div class="offer">
+    <article><h3>Autobusem</h3><p>Kursują autobusy, także od stacji metra Stokłosy.</p></article>
+    <article><h3>Rowerem</h3><p>Do ośrodka prowadzi ścieżka rowerowa.</p></article>
+    <article><h3>Autem</h3><p>Na miejscu jest parking.</p></article>
+  </div>
+  <p style="margin-top:20px"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Warszawska+32,+05-090+Dawidy" target="_blank" rel="noopener">Wyznacz trasę <i class="arr"></i></a></p>
+</div></section>`,
+
+burger:()=>head('Ośrodek','Parkour Burger','Na uzupełnienie sił. Działa na terenie ośrodka od 2022 roku.',subnav('osrodek','burger'))+`
+<section><div class="wrap split">
+  <div class="prose">
+    <p style="font-size:1.15rem">Latem lustrzana przyczepa serwuje przekąski i napoje na świeżym powietrzu. Zimą zapraszamy do zadaszonej, ogrzewanej oranżerii z fotelami, z pełnym menu.</p>
+    <p>W menu: burgery i ciepłe przekąski (nuggetsy, polędwiczki z kurczaka, krewetki w tempurze, kalmary, ser panierowany z żurawiną, frytki i frytki z batatów), sałatki, słodkie gofry w wielu wersjach oraz ciepłe i zimne napoje.</p>
+    <p>Mobilny catering na zawodach jeździeckich, piknikach i imprezach plenerowych, na Mazowszu i dalej. Kontakt w sprawie współpracy: <b class="num">608 788 276</b>.</p>
+    <div class="btns"><a class="btn dark" href="https://www.pyszne.pl/menu/parkour-burger-gorna-dawidy" target="_blank" rel="noopener">Zamów na Pyszne.pl <i class="arr"></i></a><a class="btn" style="color:var(--acc)" href="https://www.facebook.com/parkour.burger" target="_blank" rel="noopener">Facebook <i class="arr"></i></a></div>
+    <p class="muted" style="font-size:.9rem">Dostępny też w Uber Eats. Menu z cenami przeniesiemy z obecnej strony, gdzie jest obrazkiem.</p>
+  </div>
+  <div class="pic">${img(IMG.burger[0],'Parkour Burger')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="gallery">${IMG.burger.slice(1).map((i,k)=>`<div class="cell ${k?'':'wide'}">${img(i,'Parkour Burger')}</div>`).join('')}</div></div></section>`,
+
+pralnia:()=>head('Ośrodek','Prrr…alnia','Pralnia sprzętu jeździeckiego na terenie AJD, dla klubowiczów i klientów z zewnątrz.',subnav('osrodek','pralnia'))+`
+<section><div class="wrap split">
+  <div class="prose">
+    <p style="font-size:1.15rem">Pierzemy i suszymy czapraki, derki, ochraniacze, kaloszki, kantary, torby i inny sprzęt. Robimy drobne naprawy.</p>
+    <p>Możemy odebrać pranie i je odwieźć.</p>
+    <div class="callout" style="margin-top:8px"><div><span class="label" style="opacity:.8">Zamów pranie</span><div class="ph-num">730 023 333</div></div></div>
+  </div>
+  <div class="pic">${img(IMG.pralnia,'Prrr…alnia')}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><span class="label">Cennik</span><h2>Ceny prania</h2><p class="muted">Ceny brutto. * cena zależy od stopnia zabrudzenia. ** prosimy pytać o dostępność.</p></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Rzecz</th><th>Klubowicze AJD</th><th>Pozostali</th></tr></thead><tbody>${PRALNIA.map(r=>`<tr><td>${r[0]}</td><td>${r[1]} zł</td><td>${r[2]} zł</td></tr>`).join('')}</tbody></table></div>
+</div></section>`,
+
+kontakt:()=>head('Kontakt','Kontakt i dojazd','Warszawska 32, 05-090 Dawidy, gmina Raszyn.')+`
+<section><div class="wrap">${contactCards}
+  <div class="btns" style="margin-top:24px"><a class="btn dark" href="https://www.google.com/maps/search/?api=1&query=Warszawska+32,+05-090+Dawidy" target="_blank" rel="noopener">Wyznacz trasę <i class="arr"></i></a><a class="btn" style="color:var(--acc)" href="https://www.instagram.com/ajd__official/" target="_blank" rel="noopener">Instagram <i class="arr"></i></a><a class="btn" style="color:var(--acc)" href="https://www.facebook.com/profile.php?id=100094497142490" target="_blank" rel="noopener">Facebook <i class="arr"></i></a></div>
+</div></section>`
+};
+
+function evRow(e){const k=KIND[e[2]];return `<div class="ev"><span class="d num">${e[0]}</span><span>${e[1]}</span><span class="kind ${k[1]}">${k[0]}</span></div>`}
+
+/* plan parkuru */
+const COURSE=[['szkolka','Akademia Kucania','Jazdy, półkolonie, urodziny'],['klub','Klub AJD','Sport jeździecki w każdym wieku'],['kadra','Kadra 2025/26','Trenerzy i lista startowa'],['sukcesy','Największe sukcesy','Medale od 2015 roku'],['zawody','Zawody klubowe','Konkursy i wpisowe'],['kalendarz','Kalendarz','Sezon 2026'],['osrodek','Ośrodek','Hale, plac, dojazd'],['kontakt','Kontakt','Zapisy i telefony']];
+function courseSVG(){
+  const pts=[[120,330,0,-34],[250,140,-30,-30],[420,110,0,0],[580,170,35,34],[690,330,90,-40],[540,400,0,0],[360,330,20,0],[175,235,-55,-44]];
+  const track='M60,400 C80,360 100,350 120,330 S200,170 250,140 S360,100 420,110 S540,140 580,170 S690,260 690,330 S620,410 540,400 S420,350 360,330 S210,280 175,235 S150,130 110,90';
+  const ob=(p,i)=>`<a class="ob" href="#${COURSE[i][0]}" aria-label="${i+1}. ${COURSE[i][1]}"><g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">
+    <rect class="std" x="-46" y="-5" width="6" height="10"/><rect class="std" x="40" y="-5" width="6" height="10"/>
+    ${[...Array(5)].map((_,j)=>`<rect class="${j%2?'p2':'p1'}" x="${-40+j*16}" y="-3.5" width="16" height="7"/>`).join('')}
+  </g><circle cx="${p[0]+p[3]}" cy="${p[1]-(p[3]?28:34)}" r="17"/><text x="${p[0]+p[3]}" y="${p[1]-(p[3]?28:34)}">${i+1}</text></a>`;
+  return `<svg viewBox="0 0 780 460" role="img" aria-label="Plan parkuru z ośmioma przeszkodami prowadzącymi do działów strony">
+   <path class="track" d="${track}"/>
+   <text class="start" x="40" y="440">START</text><text class="start" x="80" y="70">META</text>
+   ${pts.map(ob).join('')}</svg>`;
+}
+
+/* interakcje podstron */
+function wire(route){
+  if(route==='kadra'){
+    const ul=document.getElementById('roster');
+    const render=t=>{ul.innerHTML=Object.entries(RIDERS).filter(([k])=>t==='Wszyscy'||k===t).flatMap(([k,arr])=>arr.map(r=>`<li class="rider"><b>${r[0]}</b><span class="tier">${k}</span>${pips(r[1])}</li>`)).join('')};
+    render('Wszyscy');
+    document.querySelectorAll('[data-tier]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tier]').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.tier)});
+  }
+  if(route==='sukcesy'){
+    const box=document.getElementById('comp');
+    const render=k=>{const c=COMP.find(x=>x.k===k);const t=c.tot&&c.tot.split(' ');
+      box.innerHTML=`<aside class="comp-side"><span class="label" style="opacity:.75">Od 2015 roku</span><h3>${c.t}</h3>${t?`<div class="medals"><span>${pips('g')}${t[0]}</span><span>${pips('s')}${t[1]}</span><span>${pips('b')}${t[2]}</span></div>`:'<p>33 powołania do Kadry Mazowsza i 1 do Kadry Narodowej.</p>'}</aside>
+      <div class="years">${c.y.map(y=>`<div class="yr"><b class="num">${y[0]}</b><ul>${y[1].map(m=>`<li>${m[0]?pips(m[0]):''}<span><b>${m[1]}</b> <em>${m[2]}</em></span></li>`).join('')}</ul></div>`).join('')}</div>`};
+    render(COMP[0].k);
+    document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.c)});
+  }
+}
+
+function route(){
+  let r=(location.hash||'#start').slice(1);if(!PAGES[r])r='start';
+  document.getElementById('app').innerHTML=PAGES[r]();
+  wire(r);
+  const sec=SECTION[r];
+  document.querySelectorAll('.menu [data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===sec));
+  document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));
+  document.getElementById('mobile').classList.remove('open');
+  window.scrollTo(0,0);
+}
+buildNav();route();
+window.addEventListener('hashchange',route);
+</script>
