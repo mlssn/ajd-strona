@@ -1,0 +1,16 @@
+# Sprawdza z zewnątrz, czy nowe.ajd.org.pl odpowiada i jest za hasłem (uruchamiane ręcznie lub po zmianie tego pliku).
+name: sprawdz
+on:
+  push:
+    paths: ['.github/workflows/sprawdz.yml']
+  workflow_dispatch:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in https://nowe.ajd.org.pl/ https://nowe.ajd.org.pl/img/klub/tlo01.jpg https://ajd-strona.mlssn.workers.dev/ https://www.ajd.org.pl/; do
+            echo "== $u"; curl -sS -m 20 -o /tmp/b -D - "$u" | grep -iE "^HTTP|www-authenticate|x-robots|content-type" || echo "brak odpowiedzi"; head -c 120 /tmp/b; echo
+          done
+          dig +short nowe.ajd.org.pl
