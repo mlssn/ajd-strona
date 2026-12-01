@@ -14,7 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/stara_strona.py
+      - run: python3 -u scripts/stara_strona.py
+        timeout-minutes: 25
       - name: Zapisz w repo
         run: |
           git config user.name "github-actions[bot]"

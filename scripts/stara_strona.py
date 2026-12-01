@@ -6,17 +6,18 @@ UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 def get(url):
     for i in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
                 return r.read(), r.headers.get('content-type', '')
         except Exception as e:
-            err = e; time.sleep(2)
+            err = e; time.sleep(1)
     raise err
 os.makedirs('zrodla/strony', exist_ok=True)
 seen, queue, pages = set(), ['/'], []
-while queue:
+while queue and len(pages) < 60:
     p = queue.pop(0)
     if p in seen: continue
     seen.add(p)
+    print('strona', p, flush=True)
     try: body, _ = get(BASE + urllib.parse.quote(p))
     except Exception as e: print('BŁĄD strony', p, e); continue
     t = body.decode('utf-8', 'replace'); pages.append((p, t))
@@ -43,6 +44,6 @@ for p, t in pages:
         ext = {'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif'}.get(ct.split(';')[0], 'jpg')
         f = f'{d}/{n:02d}.{ext}'; open(f, 'wb').write(data)
         rows.append('\t'.join([slug, str(n), f, url, before.replace('\t', ' '), after.replace('\t', ' ')]))
-        print('OK', f, len(data))
+        print('OK', f, len(data), flush=True)
 open('zrodla/zdjecia.tsv', 'w').write('strona\tnr\tplik\turl\tprzed\tpo\n' + '\n'.join(rows) + '\n')
 print('stron', len(pages), 'zdjęć', len(rows))
