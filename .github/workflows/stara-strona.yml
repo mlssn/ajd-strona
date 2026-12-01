@@ -1,0 +1,25 @@
+# Jednorazowo (albo ręcznie): pobiera treść i zdjęcia starej www.ajd.org.pl do katalogu zrodla/.
+name: stara-strona
+on:
+  push:
+    paths: ['scripts/stara_strona.py', '.github/workflows/stara-strona.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stara-strona
+  cancel-in-progress: false
+jobs:
+  pobierz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/stara_strona.py
+      - name: Zapisz w repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add zrodla
+          git diff --cached --quiet && exit 0
+          git commit -m "Treść i zdjęcia starej strony (automatycznie)"
+          git pull --rebase && git push
