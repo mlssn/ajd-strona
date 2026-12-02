@@ -17,10 +17,14 @@ const OLD = {
   'akademia-jeździecka-dawidy/największe-sukcesy': '/sukcesy/', 'akademia-jeździecka-dawidy/hall-of-fame': '/hall-of-fame/',
   'akademia-jeździecka-dawidy/ajd-w-liczbach': '/liczby/', 'akademia-jeździecka-dawidy/kalendarz-ajd': '/kalendarz/',
   'akademia-jeździecka-dawidy/ajd-w-mediach': '/media/',
-  'akademia-kucania': '/szkolka/', 'akademia-kucania/start-o-nas': '/szkolka/', 'akademia-kucania/cennik': '/szkolka/',
+  'akademia-kucania': '/szkolka/', 'akademia-kucania/start-o-nas': '/szkolka/', 'akademia-kucania/cennik': '/cennik/',
   'akademia-kucania/regulamin-jazd-konnych': '/regulamin/', 'akademia-kucania/in-english': '/english/',
   'zawodyklubowe': '/zawody/', 'parkour-burger': '/burger/', 'parkour-burger/start-o-nas': '/burger/',
   'parkour-burger/menu': '/burger/', 'parkour-burger/oferta': '/burger/',
+  'akademia-jezdziecka-dawidy': '/klub/', 'akademia-jeździecka-dawidy/zawody-klubowe': '/zawody/',
+  'akademia-jeździecka-dawidy/kadra-trenerska-i-zawodnicza-202425': '/kadra/',
+  'ajd-horses': '/klub/', 'ajd-summer-jumping': '/zawody/', 'menu': '/burger/', 'zawody': '/zawody/',
+  'akademia-kucania/standardy-ochrony-małoletnich': '/regulamin/',
   'prrr-alnia': '/pralnia/', 'prrr-alnia/start-o-nas': '/pralnia/', 'prrr-alnia/cennik': '/pralnia/',
 };
 const text = (body, status = 200, extra = {}) => new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8', ...extra } });
@@ -44,8 +48,12 @@ export default {
       if (!ok) return text('Podaj hasło, aby zobaczyć nową stronę.', 401,
         { 'www-authenticate': 'Basic realm="AJD - nowa strona", charset="UTF-8"', ...nofollow });
     }
-    let p = decodeURIComponent(url.pathname).replace(/^\/|\/$/g, '').toLowerCase();
-    if (OLD[p]) return Response.redirect(url.origin + OLD[p], 301);
+    // stary adres albo jego podstrona (np. kadra-…/imię-nazwisko) → najbliższy znany przodek
+    let p = '';
+    try { p = decodeURIComponent(url.pathname).replace(/^\/|\/$/g, '').toLowerCase(); } catch {}
+    for (let q = p; q; q = q.includes('/') ? q.slice(0, q.lastIndexOf('/')) : '') {
+      if (OLD[q] && OLD[q] !== url.pathname) return Response.redirect(url.origin + OLD[q], 301);
+    }
     const res = await env.ASSETS.fetch(request);
     let out = new Response(res.body, res);
     if (locked) {

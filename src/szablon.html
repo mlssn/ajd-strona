@@ -349,17 +349,18 @@ const IMG={
 const SITE='https://www.ajd.org.pl';
 const AJD=' | Akademia Jeździecka Dawidy';
 const META={
- start:['Akademia Jeździecka Dawidy – klub jeździecki i szkółka pod Warszawą','Klub jeździecki AJD i szkółka Akademia Kucania w Dawidach na granicy Warszawy. Jazdy dla dzieci i dorosłych, treningi skokowe, zawody klubowe.'],
- klub:['Klub jeździecki AJD'+AJD,'Akademia Jeździecka Dawidy: wiodący klub jeździecki na Mazowszu. Treningi skokowe, starty krajowe i międzynarodowe, zgrupowania.'],
+ start:['Akademia Jeździecka Dawidy (AJD) – stajnia i szkółka jeździecka pod Warszawą','Akademia Jeździecka Dawidy (AJD) i Akademia Kucania: stajnia w Dawidach na granicy Warszawy. Jazdy konne dla dzieci i dorosłych, półkolonie, treningi skokowe, zawody klubowe.'],
+ klub:['Klub jeździecki AJD – Akademia Jeździecka Dawidy','Akademia Jeździecka Dawidy (AJD): wiodący klub jeździecki na Mazowszu. Treningi skokowe, starty krajowe i międzynarodowe, zgrupowania.'],
  kadra:['Kadra 2025/26'+AJD,'Kadra trenerska i zawodnicza Akademii Jeździeckiej Dawidy w sezonie 2025/26.'],
  sukcesy:['Największe sukcesy'+AJD,'Medale mistrzostw i pucharów Polski, mistrzostw Mazowsza i powołania do kadr zawodników AJD od 2015 roku.'],
  'hall-of-fame':['Hall of fame'+AJD,'Nagrody klubowe AJD przyznawane od sezonu 2022/23: Best Rider, Vigor Master, Precision Master, Active Horse.'],
  liczby:['AJD w liczbach'+AJD,'Starty, przejazdy i najaktywniejsi zawodnicy oraz konie AJD w kolejnych sezonach halowych i otwartych.'],
  kalendarz:['Kalendarz'+AJD,'Kalendarz AJD: zawody klubowe, szkolenia licencyjne PZJ, egzaminy i zgrupowania.'],
  media:['AJD w mediach'+AJD,'Artykuły i materiały o Akademii Jeździeckiej Dawidy w mediach tradycyjnych i elektronicznych.'],
- szkolka:['Akademia Kucania – szkółka jeździecka w Dawidach'+AJD,'Szkółka jeździecka i rekreacja w Dawidach od 2012 roku. Jazdy dla dzieci i dorosłych, kucykowe przedszkole, półkolonie, urodziny. Cennik jazd.'],
+ szkolka:['Akademia Kucania – szkółka jeździecka i półkolonie w Dawidach','Akademia Kucania w Dawidach pod Warszawą: nauka jazdy konnej dla dzieci i dorosłych, jazdy na kucykach, kucykowe przedszkole, półkolonie konne zimą i latem, urodziny.'],
+ cennik:['Cennik jazd konnych – Akademia Kucania, Dawidy','Cennik jazd konnych w Akademii Kucania (Akademia Jeździecka Dawidy): jazdy rekreacyjne i sportowe, karnety, jazdy z trenerem PZJ, spacery.'],
  regulamin:['Regulamin jazd konnych'+AJD,'Zasady zapisów, płatności, odwoływania jazd i bezpieczeństwa w Akademii Kucania.'],
- english:['Riding school near Warsaw – Akademia Kucania','Riding school and leisure in Dawidy, on the border of Warsaw, since 2012. Lessons for children and adults, also in English.'],
+ english:['Horse riding in Warsaw – Akademia Kucania riding school','Horse riding lessons in Dawidy on the border of Warsaw, 15–20 minutes from the centre. Riding school for children and adults, pony rides, day camps, lessons in English.'],
  zawody:['Zawody klubowe'+AJD,'Zawody klubowe w skokach przez przeszkody w AJD, od debiutów z asystą po Grand Prix. Terminy, propozycje i wyniki.'],
  osrodek:['Ośrodek w Dawidach'+AJD,'Ośrodek jeździecki na granicy Warszawy, około 15–20 minut od centrum: hale, plac, stajnie. Jak dojechać.'],
  burger:['Parkour Burger'+AJD,'Parkour Burger na terenie ośrodka AJD w Dawidach: burgery, przekąski i catering. Menu.'],
@@ -374,12 +375,12 @@ const img=(id,alt,cls='')=>`<img class="img ${cls}" src="${P+id}" alt="${alt}" l
 /* ---------- nawigacja ---------- */
 const NAV=[
  {t:'Klub AJD',k:'klub',items:[['klub','O klubie','Sport jeździecki w każdym wieku'],['kadra','Kadra 2025/26','Trenerzy i zawodnicy'],['sukcesy','Największe sukcesy','Medale od 2015 roku'],['hall-of-fame','Hall of fame','Nagrody klubowe od 2022/23'],['liczby','AJD w liczbach','Statystyki sezonów od 2015'],['kalendarz','Kalendarz AJD','Zawody, szkolenia, zgrupowania'],['media','AJD w mediach','Prasa, portale, telewizja']]},
- {t:'Szkółka',k:'szkolka',items:[['szkolka','Akademia Kucania','Jazdy, półkolonie, urodziny'],['regulamin','Regulamin jazd konnych','Zapisy, karnety, odwołania'],['english','In English','Riding school and leisure']]},
+ {t:'Szkółka',k:'szkolka',items:[['szkolka','Akademia Kucania','Jazdy, półkolonie, urodziny'],['cennik','Cennik jazd','Jazdy, karnety, spacery'],['regulamin','Regulamin jazd konnych','Zapisy, karnety, odwołania'],['english','In English','Riding school and leisure']]},
  {t:'Zawody klubowe',k:'zawody',href:'zawody'},
  {t:'Ośrodek',k:'osrodek',items:[['osrodek','Ośrodek i dojazd','Hale, plac, stajnie'],['burger','Parkour Burger','Jedzenie na miejscu i catering'],['pralnia','Prrr…alnia','Pralnia sprzętu jeździeckiego']]},
  {t:'Kontakt',k:'kontakt',href:'kontakt'}
 ];
-const SECTION={klub:'klub',kadra:'klub',sukcesy:'klub','hall-of-fame':'klub',liczby:'klub',kalendarz:'klub',media:'klub',szkolka:'szkolka',regulamin:'szkolka',english:'szkolka',zawody:'zawody',osrodek:'osrodek',burger:'osrodek',pralnia:'osrodek',kontakt:'kontakt'};
+const SECTION={klub:'klub',kadra:'klub',sukcesy:'klub','hall-of-fame':'klub',liczby:'klub',kalendarz:'klub',media:'klub',szkolka:'szkolka',cennik:'szkolka',regulamin:'szkolka',english:'szkolka',zawody:'zawody',osrodek:'osrodek',burger:'osrodek',pralnia:'osrodek',kontakt:'kontakt'};
 function buildNav(){
   document.getElementById('menu').innerHTML=NAV.map(g=>g.href?`<a href="${u(g.href)}" data-k="${g.k}">${g.t}</a>`:
    `<div class="grp" data-k="${g.k}"><button aria-expanded="false">${g.t}</button><div class="drop">${g.items.map(i=>`<a href="${u(i[0])}"><span>${i[1]}</span><small>${i[2]}</small></a>`).join('')}</div></div>`).join('');
@@ -670,13 +671,16 @@ szkolka:()=>head('Szkółka','Akademia Kucania','Szkółka jeździecka i rekreac
   <div class="gallery">${IMG.kucania.slice(1).map(i=>`<div class="cell">${img(i,'Akademia Kucania')}</div>`).join('')}</div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
-  <div class="sec-h"><span class="label">Cennik</span><h2>Ceny jazd</h2></div>
+  <div class="callout"><div><span class="label" style="opacity:.8">Cennik</span><div class="ph-num" style="font-size:1.6rem">Jazdy, karnety i spacery</div></div><a class="btn fill" href="/cennik/">Zobacz ceny <i class="arr"></i></a></div>
+</div></section>`,
+
+cennik:()=>head('Szkółka','Cennik jazd konnych','Ceny jazd rekreacyjnych i sportowych, karnetów i spacerów w Akademii Kucania.',subnav('szkolka','cennik'))+`
+<section><div class="wrap">
   <div class="prices">${CENNIK.map(g=>`<div class="price-card"><h3>${g[0]}</h3>${g[1]?`<p class="muted">${g[1]}</p>`:''}<table><tbody>${g[2].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
   <div class="walks"><span class="label">Spacery</span>${SPACERY.map(w=>`<span><b>${w[1]}</b> ${w[0]}</span>`).join('')}</div>
   <p class="muted" style="margin:14px 0 30px;font-size:.92rem">Przy karnetach podajemy też cenę za godzinę. Zasady płatności i odwoływania jazd są w regulaminie.</p>
   <div class="callout"><div><span class="label" style="opacity:.8">Zapisy na jazdy, przedszkole i półkolonie</span><div class="ph-num">608 788 276</div></div><a class="btn fill" href="/regulamin/">Regulamin jazd <i class="arr"></i></a></div>
 </div></section>`,
-
 regulamin:()=>head('Szkółka','Regulamin jazd konnych','Najważniejsze zasady zapisów, płatności i bezpieczeństwa w Akademii Kucania.',subnav('szkolka','regulamin'))+`
 <section><div class="wrap"><div class="rule-groups">${(()=>{let n=0;return RULES.map(g=>`<div><h3>${g[0]}</h3><ol class="rules" style="counter-reset:r ${n}">${g[1].map(r=>(n++,`<li>${r}</li>`)).join('')}</ol></div>`).join('')})()}</div></div></section>`,
 
