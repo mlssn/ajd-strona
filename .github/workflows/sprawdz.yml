@@ -16,3 +16,5 @@ jobs:
           done
           echo "== bledne haslo"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" -u x:zle-haslo https://nowe.ajd.org.pl/
           dig +short nowe.ajd.org.pl
+          for n in ajd.org.pl www.ajd.org.pl akademiakucania.pl; do echo "== TXT $n"; dig +short TXT $n; done
+          echo '== meta weryfikacji na www'; curl -sS -m 20 https://www.ajd.org.pl/ | grep -oi 'google-site-verification[^>]*' || echo brak
