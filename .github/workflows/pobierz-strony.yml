@@ -1,0 +1,25 @@
+# Pobiera wskazane podstrony starej strony (HTML) do zrodla/strony-dodatkowe/ — strony spoza menu, znalezione w Search Console.
+name: pobierz-strony
+on:
+  push:
+    paths: ['.github/workflows/pobierz-strony.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p zrodla/strony-dodatkowe
+          for p in ajd-horses ajd-horses/dania-zk ajd-horses/jefferson-airplane ajd-horses/campino-574 ajd-horses/aurelia ajd-summer-jumping \
+                   akademia-kucania/standardy-ochrony-małoletnich akademia-jeździecka-dawidy/zawody-klubowe menu \
+                   akademia-jeździecka-dawidy/kadra-trenerska-i-zawodnicza-202425; do
+            f="zrodla/strony-dodatkowe/$(echo "$p" | sed 's#/#__#g').html"
+            code=$(curl -sS -L -m 30 -o "$f" -w '%{http_code}' "https://www.ajd.org.pl/$p")
+            echo "$code $p"
+          done
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add zrodla/strony-dodatkowe && git commit -m "Stara strona: podstrony spoza menu" && git push || echo "bez zmian"
