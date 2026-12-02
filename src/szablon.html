@@ -313,9 +313,9 @@ td+td,th+th{text-align:right;white-space:nowrap;font-variant-numeric:tabular-num
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#start" aria-label="Akademia Jeździecka Dawidy, strona główna"><svg viewBox="0 0 1043 581" aria-hidden="true"><use href="#ajd-logo"/></svg></a>
+    <a class="brand" href="/" aria-label="Akademia Jeździecka Dawidy, strona główna"><svg viewBox="0 0 1043 581" aria-hidden="true"><use href="#ajd-logo"/></svg></a>
     <nav class="menu" id="menu" aria-label="Menu główne"></nav>
-    <a class="cta" href="#kontakt">Zapisz się na jazdę</a>
+    <a class="cta" href="/kontakt/">Zapisz się na jazdę</a>
     <button class="burger" id="burger" aria-label="Otwórz menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <div class="mobile" id="mobile"><div class="wrap" id="mobileInner"></div></div>
@@ -345,6 +345,30 @@ const IMG={
  sukcesyGal:[["sukcesy/03.jpg", "PP, 🥈 Karolina Zielińska Jakubowice, 2024"], ["sukcesy/04.jpg", "HPP, 🥇 Zuza Kaleta Sopot, 2022"], ["sukcesy/05.jpg", "HMPM, 🥇 Zosia Ciszek Sopot, 2021"], ["sukcesy/06.jpg", "HPP, 🥉 Lena Jarecka Leszno, 2018"], ["sukcesy/08.jpg", "MWiM, 🥈 Lena Rasztawicka Warka, 2024"], ["sukcesy/09.jpg", "HPWiM, 🥇 Ola Czarnecka Beckersport, 2024"], ["sukcesy/10.jpg", "MWiM, 🥇 Julka Zujkiewicz Kozienice, 2023"], ["sukcesy/11.jpg", "HPWiM, 🥈 Ania Miłoszewska Bobrowy Staw, 2023"], ["sukcesy/12.jpg", "MWiM, 🥇 Zosia Ciszek Wiktorowo, 2021"], ["sukcesy/13.jpg", "MWiM, 🥉 Michał Siejek Józefin, 2020"], ["sukcesy/14.jpg", "MWiM, 🥇 Karolina Szaniawska Poczernin, 2018"], ["sukcesy/15.jpg", "MWiM, 🥇 Karolina Klusek Słupno, 2017"], ["sukcesy/17.jpg", "M. Siejek (trener) i zawodnicy AJD w Kadrze Mazowsza na 2024 rok"], ["sukcesy/18.jpg", "Karolina Szaniawska, 2024"], ["sukcesy/19.jpg", "M. Siejek (trener), K. Klusek, N. Miłoszewska, K. Szaniawska, 2020"], ["sukcesy/20.jpg", "Karolina Wernerowicz, 2022"], ["sukcesy/22.jpg", "Karolina Szaniawska Gajewniki, 2023"], ["sukcesy/23.jpg", "Michał Siejek Gajewniki, 2023"], ["sukcesy/24.jpg", "Karolina Szaniawska Sosnowice, 2023"], ["sukcesy/25.jpg", "Michał Siejek Bogusławice, 2023"], ["sukcesy/27.jpg", "2023: 🥉 Akademia Jeździecka Dawidy w składzie (od lewej): Zuzanna Kaleta & Illuminati Michał Siejek & Hamilton Julia Niedzielska & Epopeja…"], ["sukcesy/29.jpg", "Zuzanna Sasin Warszawa, 2025"], ["sukcesy/30.jpg", "Michalina Lewandowska Kraków, 2023"], ["sukcesy/31.jpg", "Zosia Ciszek Sopot, 2022"], ["sukcesy/32.jpg", "Karolina Klusek Poznań, 2016"], ["sukcesy/34.jpg", "Ola Czarnecka Sopot, 2024"], ["sukcesy/35.jpg", "Julek Laskowski Sopot, 2023"], ["sukcesy/36.jpg", "Kalina Sierakowska Sopot, 2022"], ["sukcesy/37.jpg", "Gaba Lewandowska Sopot, 2022"], ["sukcesy/39.jpg", "Michał Siejek Warszawa, 2025"], ["sukcesy/40.jpg", "Aleksandra Półgrabska Barczewo, 2025"]],
  hofGal:[["hof/03.jpg", "Aleksandra Czarnecka & Karolina Zielińska, 2024/25"], ["hof/04.jpg", "Aleksandra Czarnecka 2023/24"], ["hof/05.jpg", "Julian Laskowski 2022/23"], ["hof/07.jpg", "Zuzanna Sasin 2024/25"], ["hof/08.jpg", "Julia Zujkiewicz 2023/24"], ["hof/09.jpg", "Julia Niedzielska 2022/23"], ["hof/11.jpg", "Natalia Słomka 2024/25"], ["hof/12.jpg", "Zuzanna Sasin 2023/24"], ["hof/13.jpg", "Anna Miłoszewska 2022/23"], ["hof/15.jpg", "Zosia Ciszek 2022/23"], ["hof/16.jpg", "Anna Miłoszewska 2022/23"], ["hof/17.jpg", "Karolina Szaniawska 2022/23"], ["hof/18.jpg", "AJD Fail Master 2022/23"], ["hof/20.jpg", "AJD Active Horse (2024/25)"], ["hof/21.jpg", "Juultje (2024/25, 2023/24, 2022/23)"], ["hof/22.jpg", "Jagienka (2024/25, 2023/24)"], ["hof/23.jpg", "Ombos Zilverster (2024/25, 2023/24)"], ["hof/24.jpg", "Bonny EL (2024/25, 2023/24)"], ["hof/25.jpg", "Banda (2024/25, 2022/23)"], ["hof/26.jpg", "Jefferson Airplane (2023/24, 2022/23)"], ["hof/27.jpg", "AJD Active Horse (2023/24)"]]
 };
+/* ---------- SEO: adres docelowy, tytuły i opisy podstron ---------- */
+const SITE='https://www.ajd.org.pl';
+const AJD=' | Akademia Jeździecka Dawidy';
+const META={
+ start:['Akademia Jeździecka Dawidy – klub jeździecki i szkółka pod Warszawą','Klub jeździecki AJD i szkółka Akademia Kucania w Dawidach na granicy Warszawy. Jazdy dla dzieci i dorosłych, treningi skokowe, zawody klubowe.'],
+ klub:['Klub jeździecki AJD'+AJD,'Akademia Jeździecka Dawidy: wiodący klub jeździecki na Mazowszu. Treningi skokowe, starty krajowe i międzynarodowe, zgrupowania.'],
+ kadra:['Kadra 2025/26'+AJD,'Kadra trenerska i zawodnicza Akademii Jeździeckiej Dawidy w sezonie 2025/26.'],
+ sukcesy:['Największe sukcesy'+AJD,'Medale mistrzostw i pucharów Polski, mistrzostw Mazowsza i powołania do kadr zawodników AJD od 2015 roku.'],
+ 'hall-of-fame':['Hall of fame'+AJD,'Nagrody klubowe AJD przyznawane od sezonu 2022/23: Best Rider, Vigor Master, Precision Master, Active Horse.'],
+ liczby:['AJD w liczbach'+AJD,'Starty, przejazdy i najaktywniejsi zawodnicy oraz konie AJD w kolejnych sezonach halowych i otwartych.'],
+ kalendarz:['Kalendarz'+AJD,'Kalendarz AJD: zawody klubowe, szkolenia licencyjne PZJ, egzaminy i zgrupowania.'],
+ media:['AJD w mediach'+AJD,'Artykuły i materiały o Akademii Jeździeckiej Dawidy w mediach tradycyjnych i elektronicznych.'],
+ szkolka:['Akademia Kucania – szkółka jeździecka w Dawidach'+AJD,'Szkółka jeździecka i rekreacja w Dawidach od 2012 roku. Jazdy dla dzieci i dorosłych, kucykowe przedszkole, półkolonie, urodziny. Cennik jazd.'],
+ regulamin:['Regulamin jazd konnych'+AJD,'Zasady zapisów, płatności, odwoływania jazd i bezpieczeństwa w Akademii Kucania.'],
+ english:['Riding school near Warsaw – Akademia Kucania','Riding school and leisure in Dawidy, on the border of Warsaw, since 2012. Lessons for children and adults, also in English.'],
+ zawody:['Zawody klubowe'+AJD,'Zawody klubowe w skokach przez przeszkody w AJD, od debiutów z asystą po Grand Prix. Terminy, propozycje i wyniki.'],
+ osrodek:['Ośrodek w Dawidach'+AJD,'Ośrodek jeździecki na granicy Warszawy, około 15–20 minut od centrum: hale, plac, stajnie. Jak dojechać.'],
+ burger:['Parkour Burger'+AJD,'Parkour Burger na terenie ośrodka AJD w Dawidach: burgery, przekąski i catering. Menu.'],
+ pralnia:['Prrr…alnia – pralnia sprzętu jeździeckiego'+AJD,'Pralnia sprzętu jeździeckiego na terenie AJD w Dawidach, dla klubowiczów i klientów z zewnątrz.'],
+ kontakt:['Kontakt i dojazd'+AJD,'Akademia Jeździecka Dawidy, Warszawska 32, 05-090 Dawidy, gmina Raszyn. Telefon, e-mail i dojazd.'],
+ '404':['Nie ma takiej strony'+AJD,'Tej strony nie ma. Zobacz stronę główną Akademii Jeździeckiej Dawidy.']
+};
+const PAGE404=()=>`<div class="pagehead"><div class="wrap"><h1>Nie ma takiej strony</h1><p>Strona mogła zmienić adres. <a href="/" style="color:var(--acc)">Przejdź na stronę główną</a>.</p></div></div>`;
+const u=r=>r==='start'?'/':'/'+r+'/';
 const img=(id,alt,cls='')=>`<img class="img ${cls}" src="${P+id}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;ph&quot;>Zdjęcie z obecnej strony<br>${alt.replace(/'/g,'')}</div>'">`;
 
 /* ---------- nawigacja ---------- */
@@ -357,9 +381,9 @@ const NAV=[
 ];
 const SECTION={klub:'klub',kadra:'klub',sukcesy:'klub','hall-of-fame':'klub',liczby:'klub',kalendarz:'klub',media:'klub',szkolka:'szkolka',regulamin:'szkolka',english:'szkolka',zawody:'zawody',osrodek:'osrodek',burger:'osrodek',pralnia:'osrodek',kontakt:'kontakt'};
 function buildNav(){
-  document.getElementById('menu').innerHTML=NAV.map(g=>g.href?`<a href="#${g.href}" data-k="${g.k}">${g.t}</a>`:
-   `<div class="grp" data-k="${g.k}"><button aria-expanded="false">${g.t}</button><div class="drop">${g.items.map(i=>`<a href="#${i[0]}"><span>${i[1]}</span><small>${i[2]}</small></a>`).join('')}</div></div>`).join('');
-  document.getElementById('mobileInner').innerHTML=NAV.map(g=>`<div><h4 class="label">${g.t}</h4>${(g.items||[[g.href,g.t]]).map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')}</div>`).join('');
+  document.getElementById('menu').innerHTML=NAV.map(g=>g.href?`<a href="${u(g.href)}" data-k="${g.k}">${g.t}</a>`:
+   `<div class="grp" data-k="${g.k}"><button aria-expanded="false">${g.t}</button><div class="drop">${g.items.map(i=>`<a href="${u(i[0])}"><span>${i[1]}</span><small>${i[2]}</small></a>`).join('')}</div></div>`).join('');
+  document.getElementById('mobileInner').innerHTML=NAV.map(g=>`<div><h4 class="label">${g.t}</h4>${(g.items||[[g.href,g.t]]).map(i=>`<a href="${u(i[0])}">${i[1]}</a>`).join('')}</div>`).join('');
   document.querySelectorAll('.grp>button').forEach(b=>b.addEventListener('click',e=>{
     const g=b.parentElement,open=!g.classList.contains('open');
     document.querySelectorAll('.grp').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});
@@ -370,7 +394,7 @@ function buildNav(){
   const bg=document.getElementById('burger'),mob=document.getElementById('mobile');
   bg.addEventListener('click',()=>{const o=mob.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
   document.getElementById('foot').innerHTML=`<div><svg viewBox="0 0 1043 581" aria-label="Akademia Jeździecka Dawidy" role="img"><use href="#ajd-logo"/></svg><p style="margin-top:14px;opacity:.8">Warszawska 32, 05-090 Dawidy</p></div>`+
-   NAV.filter(g=>g.items).map(g=>`<div><h4 class="label">${g.t}</h4>${g.items.map(i=>`<a href="#${i[0]}">${i[1]}</a>`).join('')}${g.k==='osrodek'?'<a href="#zawody">Zawody klubowe</a><a href="#kontakt">Kontakt</a>':''}</div>`).join('')+
+   NAV.filter(g=>g.items).map(g=>`<div><h4 class="label">${g.t}</h4>${g.items.map(i=>`<a href="${u(i[0])}">${i[1]}</a>`).join('')}${g.k==='osrodek'?'<a href="/zawody/">Zawody klubowe</a><a href="/kontakt/">Kontakt</a>':''}</div>`).join('')+
    `<div class="copy"><span>© 2026 Akademia Jeździecka Dawidy. Wszelkie prawa zastrzeżone.</span><span><a style="display:inline" href="https://www.instagram.com/ajd__official/" target="_blank" rel="noopener">Instagram</a> · <a style="display:inline" href="https://www.facebook.com/profile.php?id=100094497142490" target="_blank" rel="noopener">Facebook</a></span></div>`;
 }
 
@@ -480,8 +504,8 @@ const AKSTATS={zaw:445,det:[['międzynarodowe',19],['ogólnopolskie',114],['w ty
 const PAST=[['Zawody u progu lata','14.06.2026'],['Zawody Wiosenne w Pszczelim Ulu','12.04.2026'],['Zawody Mikołajkowe','30.11.2025'],['Zawody o Puchar Biedronki','11.05.2025'],['Zawody Wiosenne','23.03.2025'],['Zawody Gwiazdkowe','15.12.2024'],['Zawody o Puchar Czarnego Kota','27.10.2024'],['AJD Summer Fun Tour, finał','28.07.2024'],['AJD Summer Fun Tour, III etap','7.07.2024'],['AJD Summer Fun Tour, II etap','23.06.2024'],['AJD Summer Fun Tour, I etap','9.06.2024'],['Zawody Wiosenne','7.04.2024'],['Zawody Walentynkowe','25.02.2024'],['Zawody Mikołajkowe','9.12.2023']];
 
 /* ---------- elementy wspólne ---------- */
-const head=(crumb,title,lead,sub)=>`<div class="pagehead"><div class="wrap"><div class="crumbs label"><a href="#start">AJD</a><span>/</span><span>${crumb}</span></div><h1>${title}</h1>${lead?`<p>${lead}</p>`:''}</div><svg class="ghost" viewBox="200 60 680 300" aria-hidden="true"><use href="#ajd-horse"/></svg></div>${sub||''}`;
-const subnav=(grp,cur)=>{const g=NAV.find(x=>x.k===grp);return `<nav class="subnav" aria-label="${g.t}"><div class="wrap">${g.items.map(i=>`<a href="#${i[0]}" class="${i[0]===cur?'on':''}">${i[1]}</a>`).join('')}</div></nav>`};
+const head=(crumb,title,lead,sub)=>`<div class="pagehead"><div class="wrap"><div class="crumbs label"><a href="/">AJD</a><span>/</span><span>${crumb}</span></div><h1>${title}</h1>${lead?`<p>${lead}</p>`:''}</div><svg class="ghost" viewBox="200 60 680 300" aria-hidden="true"><use href="#ajd-horse"/></svg></div>${sub||''}`;
+const subnav=(grp,cur)=>{const g=NAV.find(x=>x.k===grp);return `<nav class="subnav" aria-label="${g.t}"><div class="wrap">${g.items.map(i=>`<a href="${u(i[0])}" class="${i[0]===cur?'on':''}">${i[1]}</a>`).join('')}</div></nav>`};
 const contactCards=`<div class="contact-grid">
  <div class="cc"><span class="label" style="color:var(--acc)">Jazdy, półkolonie, przedszkole</span><span class="big">608 788 276</span><p>Zapisy na jazdy, kucykowe przedszkole i półkolonie. Tu zgłaszasz też nieobecność, najpóźniej 24 godziny przed jazdą.</p></div>
  <div class="cc"><span class="label" style="color:var(--acc)">Urodziny, wizyty kucyków, pralnia</span><span class="big">730 023 333</span><p>Urodziny z kucykami w ośrodku, wyjazdy kucyków do przedszkoli w Warszawie i okolicach oraz Prrr…alnia.</p></div>
@@ -495,7 +519,7 @@ start:()=>`
     <span class="label" style="opacity:.8">Dawidy · gmina Raszyn · na granicy Warszawy</span>
     <h1>Od pierwszego kuca do Grand Prix</h1>
     <p>Wiodący klub jeździecki na Mazowszu i jeden z najaktywniejszych w kraju. Sport dla zawodników w każdym wieku i szkółka Akademia Kucania dla tych, którzy dopiero zaczynają.</p>
-    <div class="btns"><a class="btn fill" href="#szkolka">Chcę zacząć jeździć <i class="arr"></i></a><a class="btn" href="#klub">Sport w AJD <i class="arr"></i></a></div>
+    <div class="btns"><a class="btn fill" href="/szkolka/">Chcę zacząć jeździć <i class="arr"></i></a><a class="btn" href="/klub/">Sport w AJD <i class="arr"></i></a></div>
   </div>
   <div class="shot">${img(IMG.hero,'Zawodnik AJD na parkurze')}</div>
 </div></div>
@@ -509,13 +533,13 @@ start:()=>`
   <div class="sec-h"><span class="label">Plan parkuru</span><h2>Przejedź przez nasz ośrodek</h2><p class="muted" style="max-width:60ch">Każda przeszkoda prowadzi do innej części AJD. Kliknij numer albo wybierz z listy.</p></div>
   <div class="course">
     <div class="arena">${courseSVG()}</div>
-    <ol class="legend">${COURSE.map((c,i)=>`<li><a href="#${c[0]}"><span class="n">${i+1}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a></li>`).join('')}</ol>
+    <ol class="legend">${COURSE.map((c,i)=>`<li><a href="${u(c[0])}"><span class="n">${i+1}</span><span><b>${c[1]}</b><small>${c[2]}</small></span></a></li>`).join('')}</ol>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="duo">
-    <a class="door" href="#szkolka">${img(IMG.kucania[0],'Dzieci na kucach w Akademii Kucania')}<div class="txt"><span class="label">Akademia Kucania · od 2012</span><h3>Szkółka i rekreacja</h3><p>Dla dzieci i dorosłych na każdym poziomie, od oprowadzanek po treningi dla zaawansowanych.</p><ul><li>Jazdy</li><li>Półkolonie</li><li>Kucykowe przedszkole</li><li>Urodziny</li></ul></div></a>
-    <a class="door" href="#klub">${img(IMG.home[0],'Zawodniczka AJD w konkursie skoków')}<div class="txt"><span class="label">Akademia Jeździecka Dawidy</span><h3>Sport jeździecki</h3><p>Dla osób z własnym koniem lub kucem, chcących go wydzierżawić albo kupić.</p><ul><li>Treningi skokowe</li><li>Starty krajowe i międzynarodowe</li><li>Zgrupowania</li></ul></div></a>
+    <a class="door" href="/szkolka/">${img(IMG.kucania[0],'Dzieci na kucach w Akademii Kucania')}<div class="txt"><span class="label">Akademia Kucania · od 2012</span><h3>Szkółka i rekreacja</h3><p>Dla dzieci i dorosłych na każdym poziomie, od oprowadzanek po treningi dla zaawansowanych.</p><ul><li>Jazdy</li><li>Półkolonie</li><li>Kucykowe przedszkole</li><li>Urodziny</li></ul></div></a>
+    <a class="door" href="/klub/">${img(IMG.home[0],'Zawodniczka AJD w konkursie skoków')}<div class="txt"><span class="label">Akademia Jeździecka Dawidy</span><h3>Sport jeździecki</h3><p>Dla osób z własnym koniem lub kucem, chcących go wydzierżawić albo kupić.</p><ul><li>Treningi skokowe</li><li>Starty krajowe i międzynarodowe</li><li>Zgrupowania</li></ul></div></a>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -529,7 +553,7 @@ start:()=>`
 <section style="padding-top:0"><div class="wrap">
   <div class="sec-h"><span class="label">Najbliżej w kalendarzu</span><h2>${upcoming(4).length?'Co przed nami':'Sezon 2026'}</h2></div>
   <div class="cal-year">${(upcoming(4).length?upcoming(4):CAL['2026'].slice(-4)).map(evRow).join('')}</div>
-  <a class="btn dark" href="#kalendarz">Cały kalendarz <i class="arr"></i></a>
+  <a class="btn dark" href="/kalendarz/">Cały kalendarz <i class="arr"></i></a>
 </div></section>`,
 
 klub:()=>head('Klub AJD','Akademia Jeździecka Dawidy','Wiodący klub jeździecki na Mazowszu i jeden z najaktywniejszych w kraju.',subnav('klub','klub'))+`
@@ -539,7 +563,7 @@ klub:()=>head('Klub AJD','Akademia Jeździecka Dawidy','Wiodący klub jeździeck
     <p>Regularnie stajemy na podium mazowieckich rankingów klubowych w skokach przez przeszkody i w sporcie dzieci i młodzieży. W 2025 roku klub uczestniczył w programie Sportowy ORLEN, a ORLEN był sponsorem klubu.</p>
     <p>Co roku około 50 zawodników startuje w zawodach towarzyskich, regionalnych, ogólnopolskich i międzynarodowych: Mistrzostwach i Pucharach Polski, Mistrzostwach i Pucharach Warszawy i Mazowsza, Polskiej Lidze Jeździeckiej, Cavaliadzie, Cavaliadzie Future i CSIO Sopot Young Stars.</p>
     <p>Mamy na koncie ponad 80 medali mistrzostw we wszystkich kategoriach, a nasi zawodnicy są regularnie powoływani do Kadry Mazowsza w skokach przez przeszkody.</p>
-    <div class="btns" style="margin-top:6px"><a class="btn dark" href="#sukcesy">Największe sukcesy <i class="arr"></i></a><a class="btn" href="#kadra" style="color:var(--acc)">Kadra 2025/26 <i class="arr"></i></a></div>
+    <div class="btns" style="margin-top:6px"><a class="btn dark" href="/sukcesy/">Największe sukcesy <i class="arr"></i></a><a class="btn" href="/kadra/" style="color:var(--acc)">Kadra 2025/26 <i class="arr"></i></a></div>
   </div>
   <div class="pic">${img(IMG.home[1],'Zawodnicy AJD')}</div>
 </div></section>
@@ -625,7 +649,7 @@ szkolka:()=>head('Szkółka','Akademia Kucania','Szkółka jeździecka i rekreac
   <div class="pic">${img(IMG.kucania[0],'Akademia Kucania')}</div>
   <div class="prose">
     <p style="font-size:1.15rem">Mamy ponad 40 kuców i koni, także do dzierżawy. Instruktorzy pracują pod okiem trenerów z certyfikatem Polskiego Związku Jeździeckiego.</p>
-    <p>Jeździmy na placu, w krytej hali i na lonżowniku. Prowadzimy też lekcje po angielsku. Treningi sportowe na własnym lub dzierżawionym koniu prowadzi <a href="#klub">Akademia Jeździecka Dawidy</a>.</p>
+    <p>Jeździmy na placu, w krytej hali i na lonżowniku. Prowadzimy też lekcje po angielsku. Treningi sportowe na własnym lub dzierżawionym koniu prowadzi <a href="/klub/">Akademia Jeździecka Dawidy</a>.</p>
   </div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
@@ -650,7 +674,7 @@ szkolka:()=>head('Szkółka','Akademia Kucania','Szkółka jeździecka i rekreac
   <div class="prices">${CENNIK.map(g=>`<div class="price-card"><h3>${g[0]}</h3>${g[1]?`<p class="muted">${g[1]}</p>`:''}<table><tbody>${g[2].map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b>${r[2]?`<small>${r[2]}</small>`:''}</td></tr>`).join('')}</tbody></table></div>`).join('')}</div>
   <div class="walks"><span class="label">Spacery</span>${SPACERY.map(w=>`<span><b>${w[1]}</b> ${w[0]}</span>`).join('')}</div>
   <p class="muted" style="margin:14px 0 30px;font-size:.92rem">Przy karnetach podajemy też cenę za godzinę. Zasady płatności i odwoływania jazd są w regulaminie.</p>
-  <div class="callout"><div><span class="label" style="opacity:.8">Zapisy na jazdy, przedszkole i półkolonie</span><div class="ph-num">608 788 276</div></div><a class="btn fill" href="#regulamin">Regulamin jazd <i class="arr"></i></a></div>
+  <div class="callout"><div><span class="label" style="opacity:.8">Zapisy na jazdy, przedszkole i półkolonie</span><div class="ph-num">608 788 276</div></div><a class="btn fill" href="/regulamin/">Regulamin jazd <i class="arr"></i></a></div>
 </div></section>`,
 
 regulamin:()=>head('Szkółka','Regulamin jazd konnych','Najważniejsze zasady zapisów, płatności i bezpieczeństwa w Akademii Kucania.',subnav('szkolka','regulamin'))+`
@@ -662,7 +686,7 @@ english:()=>head('Szkółka','Akademia Kucania','Riding school and leisure in Da
     <p style="font-size:1.15rem">We teach riding at every level: pony walks for the youngest, lunge lessons for beginners, leisure rides and training for advanced riders.</p>
     <p>We have more than 40 ponies and horses, also available for lease. Our instructors work under trainers certified by the Polish Equestrian Federation. We ride in the outdoor arena, the indoor arena and the lunging ring.</p>
     <p>We also run winter and summer day camps from age 5, a pony kindergarten, pony visits to kindergartens and birthday parties with ponies, and we prepare riders for riding badge exams.</p>
-    <p>Sports training is run by the <a href="#klub">Akademia Jeździecka Dawidy</a> club. Cafe Parkour is open on site all year round.</p>
+    <p>Sports training is run by the <a href="/klub/">Akademia Jeździecka Dawidy</a> club. Cafe Parkour is open on site all year round.</p>
   </div>
   <div class="pic">${img(IMG.kucania[1],'Akademia Kucania')}</div>
 </div></section>
@@ -766,7 +790,7 @@ const COURSE=[['szkolka','Akademia Kucania','Jazdy, półkolonie, urodziny'],['k
 function courseSVG(){
   const pts=[[120,330,0,-34],[250,140,-30,-30],[420,110,0,0],[580,170,35,34],[690,330,90,-40],[540,400,0,0],[360,330,20,0],[175,235,-55,-44]];
   const track='M60,400 C80,360 100,350 120,330 S200,170 250,140 S360,100 420,110 S540,140 580,170 S690,260 690,330 S620,410 540,400 S420,350 360,330 S210,280 175,235 S150,130 110,90';
-  const ob=(p,i)=>`<a class="ob" href="#${COURSE[i][0]}" aria-label="${i+1}. ${COURSE[i][1]}"><g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">
+  const ob=(p,i)=>`<a class="ob" href="${u(COURSE[i][0])}" aria-label="${i+1}. ${COURSE[i][1]}"><g transform="translate(${p[0]} ${p[1]}) rotate(${p[2]})">
     <rect class="std" x="-46" y="-5" width="6" height="10"/><rect class="std" x="40" y="-5" width="6" height="10"/>
     ${[...Array(5)].map((_,j)=>`<rect class="${j%2?'p2':'p1'}" x="${-40+j*16}" y="-3.5" width="16" height="7"/>`).join('')}
   </g><circle cx="${p[0]+p[3]}" cy="${p[1]-(p[3]?28:34)}" r="17"/><text x="${p[0]+p[3]}" y="${p[1]-(p[3]?28:34)}">${i+1}</text></a>`;
@@ -794,7 +818,7 @@ function wire(route){
       <div><span class="label">Na zero</span><b class="num">${pct}%</b><span class="zero-bar" aria-hidden="true"><i style="width:${pct}%"></i></span></div></div>
       <div class="stat-grid two"><div class="podium-box"><h3>Najaktywniejsi zawodnicy</h3><p class="muted">startowało ${x.zawodn} zawodników</p>${pod(x.zawTop,'przejazdów')}</div>
       <div class="podium-box"><h3>Najaktywniejsze konie</h3><p class="muted">startowało ${x.konie} koni</p>${pod(x.konieTop,'przejazdów',x.konieMiejsca)}</div></div>
-      <p class="muted" style="margin-top:22px">Medale z tych sezonów są na stronie <a href="#sukcesy" style="color:var(--acc)">Największe sukcesy</a>.</p>`};
+      <p class="muted" style="margin-top:22px">Medale z tych sezonów są na stronie <a href="/sukcesy/" style="color:var(--acc)">Największe sukcesy</a>.</p>`};
     render(STATS[0].k);
     document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.s)});
   }
@@ -808,16 +832,39 @@ function wire(route){
   }
 }
 
+function current(){
+  let r=location.pathname.replace(/^\/|\/$/g,'')||'start';
+  if(location.hash&&PAGES[location.hash.slice(1)])r=location.hash.slice(1); // stare linki #podstrona
+  return PAGES[r]?r:'404';
+}
 function route(){
-  let r=(location.hash||'#start').slice(1);if(!PAGES[r])r='start';
-  document.getElementById('app').innerHTML=PAGES[r]();
+  const r=current();
+  if(r!=='404'&&location.hash&&PAGES[location.hash.slice(1)])history.replaceState(null,'',u(r));
+  document.getElementById('app').innerHTML=r==='404'?PAGE404():PAGES[r]();
   wire(r);
+  const m=META[r]||META.start;
+  document.title=m[0];
+  document.documentElement.lang=r==='english'?'en':'pl';
+  const set=(sel,attr,v)=>{const e=document.querySelector(sel);if(e)e.setAttribute(attr,v)};
+  set('meta[name="description"]','content',m[1]);
+  set('meta[property="og:title"]','content',m[0]);
+  set('meta[property="og:description"]','content',m[1]);
+  set('meta[property="og:url"]','content',SITE+u(r==='404'?'start':r));
+  set('link[rel="canonical"]','href',SITE+u(r==='404'?'start':r));
   const sec=SECTION[r];
   document.querySelectorAll('.menu [data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===sec));
   document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));
   document.getElementById('mobile').classList.remove('open');
-  window.scrollTo(0,0);
 }
 buildNav();route();
-window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="/"]');
+  if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;
+  const r=a.getAttribute('href').replace(/^\/|\/$/g,'')||'start';
+  if(!PAGES[r])return;
+  e.preventDefault();
+  if(a.getAttribute('href')!==location.pathname)history.pushState(null,'',a.getAttribute('href'));
+  route();window.scrollTo(0,0);
+});
+window.addEventListener('popstate',route);
 </script>

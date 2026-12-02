@@ -10,7 +10,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
-          for u in https://nowe.ajd.org.pl/ https://nowe.ajd.org.pl/img/klub/tlo01.jpg https://ajd-strona.mlssn.workers.dev/ https://www.ajd.org.pl/; do
+          sleep 120  # czas na wdrożenie Workers Builds po pushu
+          for u in https://nowe.ajd.org.pl/ https://nowe.ajd.org.pl/kadra/ https://nowe.ajd.org.pl/sitemap.xml https://nowe.ajd.org.pl/img/klub/tlo01.jpg https://nowe.ajd.org.pl/robots.txt https://ajd-strona.mlssn.workers.dev/kadra/ https://ajd-strona.mlssn.workers.dev/ https://www.ajd.org.pl/; do
             echo "== $u"; curl -sS -m 20 -o /tmp/b -D - "$u" | grep -iE "^HTTP|www-authenticate|x-robots|content-type" || echo "brak odpowiedzi"; head -c 120 /tmp/b; echo
           done
+          echo "== bledne haslo"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" -u x:zle-haslo https://nowe.ajd.org.pl/
           dig +short nowe.ajd.org.pl
